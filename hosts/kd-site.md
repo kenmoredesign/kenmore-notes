@@ -752,3 +752,14 @@ dev differs from www in two theme files (ops `wordpress/seo-2026-11/build/polish
 hero; md5 `62f20c56f5b34b62c18581cb23628717`). Verified on dev (card images `alt=""` in 4 languages; phone home LCP
 3.1 → 2.6 s; screenshots pixel-identical). Reaches www with Alex's next deploy, then a WP Rocket cache clear.
 `~/polish-lint/` in claude's home on kd-site is a leftover lint helper of that session.
+
+### 2026-11-30: GA4 counts about a quarter of the visitors since the banner (www)
+
+Alex asked why GA4 shows 9 organic users a day against 30 Search Console clicks. Checked: Tag Manager container is
+version 12 (LinkedIn tag gone); on "Accept" GA4's `page_view` is sent within 0.3–0.7 s on the landing page with
+`dr=https://www.google.com/` (ops `wordpress/seo-2026-11/build/orchestrator/verify/www-after/consent-landing.js`,
+beacons aborted). GA4 organic sessions were 29–55 a day up to 26 Nov, 22 on 27 Nov (deploy day), 9 on 28 and 29 Nov;
+Search Console clicks stayed at 28–41 a day. So about one visitor in four accepts; the rest reject or ignore the
+banner and are not counted (plan item 7, decision D5 "all visitors"). EEA + UK + Switzerland are 14% of GA4 organic
+sessions (31 Oct – 29 Nov; US 12%, Iran 9%, India 8%). Open decision for Alex: banner only in those countries
+(country from Cloudflare, e.g. same-origin `/cdn-cgi/trace`), tags at once elsewhere. Not built.
