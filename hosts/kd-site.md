@@ -814,3 +814,8 @@ filter `kd_consent_region` (country list); `KD_CONSENT_OFF` as before (no banner
 stand-in IDs), other browsers, the switches inside WordPress. Open for Alex: banner text for visitors outside who
 open "Cookie settings" ("only set if you accept" is then untrue), the country list (Turkey, Brazil, South Korea;
 Gibraltar and the Crown Dependencies are not on it).
+
+Scan after round 4 (www, read-only, 2026-12-01; ops `build/orchestrator/verify/agentic-mobile/hero-rule-scan.js`): on
+the 237 English pages at 390 and 1440 px the `head.blade.php` rule changes the size of one picture only, the Forex
+Agentic top picture on phones (fixed on dev); `.timeline-section` exists on four pages only (Trader's Room, Prop Firm
+Dashboard, both Agentic pages). Translations were not scanned.
