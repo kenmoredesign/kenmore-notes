@@ -763,3 +763,54 @@ Search Console clicks stayed at 28–41 a day. So about one visitor in four acce
 banner and are not counted (plan item 7, decision D5 "all visitors"). EEA + UK + Switzerland are 14% of GA4 organic
 sessions (31 Oct – 29 Nov; US 12%, Iran 9%, India 8%). Open decision for Alex: banner only in those countries
 (country from Cloudflare, e.g. same-origin `/cdn-cgi/trace`), tags at once elsewhere. Not built.
+
+### 2026-12-01: round 4 on dev, not yet on www (Agentic pages repair; banner only in Europe)
+
+Two Opus sessions, logs in ops `wordpress/seo-2026-11/build/agentic-mobile/` and `build/consent-geo/` (each with
+`CHANGES.md`, `backup/`, `after/`). www untouched. Six theme files on dev now differ from www: these four, plus the
+two of round 3 (`polish`).
+
+**A. Agentic pages (19488, 19550 and translations): three regressions from this job, live on www since 2026-11-27.**
+Alex reported "blown up images and the dotted line in the wrong place" on phones. Measured on www:
+- Phones: a dotted line through text and pictures of the timeline (9 pieces per page). Cause: the `kd:timeline`
+  block in `main.css` (session `timeline`, for Trader's Room / Prop Firm Dashboard) uses selectors starting
+  `.timeline-section.traders-room`, which also match the Agentic timeline (`.timeline-section.traders-room.afc`).
+  The Agentic pages carry their own phone layout in a scoped `<style>` in post_content (no line).
+- Desktop (1200 px and wider): all 7 timeline pictures 1000 × 750 instead of 489–643 px wide, text squeezed, badges
+  off the edge. Same block, rule `.sub-image img{width:auto;height:auto}`.
+- Forex page, phones: top picture 1000 × 667 on a 390 px screen. Cause: `.brief-section .section-image img
+  {height:auto}`, printed inline by `views/partials/head.blade.php` (session `first-screen`); on these pages
+  `.brief-section` wraps the whole page content.
+Fix on dev (theme CSS only, no post saved): in `main.css` and
+`scss/components/sections/_timeline-section.scss`, 38 selectors of the block became
+`.timeline-section.traders-room:where(:not(.afc)) …` (`:where` adds no specificity; needs Safari 14+), part 9
+(badge text direction) left unscoped; one new rule under 767 px,
+`.brief-section .afc.traders-room-first-section .section-image img{width:100%;height:auto}`. md5 `main.css`
+`8dc6ded5…` → `c68961318fad7f36d33c01f0f049cc4d`, SCSS `60854e7d…` → `bb369963d9bd33e06a327c9e1f86e961`.
+Checked by the orchestrator on dev (en + ar, 390 and 1440, both pages): no line, top picture 360 × 240, timeline
+pictures 575/643/489/643/575/643/600 wide; session: 360 layout runs in 12 languages equal to the stylesheet of
+before 2026-11-27 except the Forex top picture (now full width uncropped; was 385 × 257 cropped), Trader's Room and
+Prop Firm Dashboard 36 of 36 screenshots identical. Rollout: copy the two files, clear WP Rocket page cache and
+`cache/min/`, then check the page's `main.css?ver=` URL answers 200 (a 404 fetched right after a purge is cached by
+Cloudflare). **Lesson: a rule written for one template's class must be checked against every page that carries the
+class in its own content; page content on this site reuses template classes (`traders-room`, `brief-section`,
+`section-image`).** Method to see a page under another stylesheet without touching a host:
+`build/agentic-mobile/ref/swapcss.js`.
+
+**B. Cookie banner only in the EU/EEA, UK and Switzerland (Alex's decision 2026-12-01; replaces D5 "all visitors").**
+`sage/app/consent.php` (md5 `caec001e…` → `41faf3efdf1c2f95e74436a950c190bb`) and
+`resources/assets/kenmore/js/consent.js` (`39831e50…` → `5fdba3396ca2dd1c7941ad86a69b621f`); `consent.css`
+unchanged. For a visitor with no stored choice the head script asks same-origin `/cdn-cgi/trace` (Cloudflare; only
+the `loc=` line is read; 2 s limit) and keeps `in` or `out` in `sessionStorage` `kd_region`. Inside (39 codes in
+`consent_region()`: EU 27, IS LI NO, GB, CH, GF GP MQ YT RE MF AX) or country unknown (error, timeout, `XX`, `T1`):
+banner as before. Outside: no banner, Consent Mode `update` granted, tag manager at once, chat after `load` + idle
+(stand-in bubble until then). A stored `kd_consent` choice always wins; "Cookie settings" works everywhere.
+Switches: `define('KD_CONSENT_EVERYWHERE', true)` or filter `kd_consent_region_only` → false (banner for everyone);
+filter `kd_consent_region` (country list); `KD_CONSENT_OFF` as before (no banner at all). Orchestrator check on dev
+(`build/orchestrator/verify/consent-geo/geo-check.js`, 22 cases, supplied lookup answers): real (DE), GB, CH, T1, 404
+→ banner, no third-party request; US, IN → banner never, tag manager and chat requested, `update` granted; stored
+`1r` → nothing anywhere, stored `1a` → everything anywhere, no lookup. Rollout: copy `consent.php` first, then
+`consent.js`, clear WP Rocket page cache; undo in the reverse order. Not verified: real tags and real chat (dev has
+stand-in IDs), other browsers, the switches inside WordPress. Open for Alex: banner text for visitors outside who
+open "Cookie settings" ("only set if you accept" is then untrue), the country list (Turkey, Brazil, South Korea;
+Gibraltar and the Crown Dependencies are not on it).
