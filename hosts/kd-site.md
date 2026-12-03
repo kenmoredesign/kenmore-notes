@@ -871,3 +871,9 @@ Report: `/srv/incoming/kenmoredesign/review/incident-2026-12-03/report.md`.
   (409): rotating its key means delete old, then create. PAT lives only on Ops (`/srv/incoming/kenmoredesign/calendly-pat.txt`).
 - esteban's Linux account locked and expired 2026-12-03 (still in sftpjail).
 - Root on kd-site can't write a file owned by another user in /tmp (protected_regular); root scripts use a private dir.
+- **2026-12-03 19:00: WP Rocket 3.24.3 on dev** (www still 3.22.0.2 until Alex deploys). Licence renewed: active to
+  2027-12-03. 3.24.x adds WordPress Abilities (`wp-rocket/set-option`, admin only) whose allowlist includes the font and
+  CSS-background settings, and an MCP/OAuth server that stays off unless the "MCP Adapter" plugin is installed.
+  **Deploy caveat:** the deploy keeps www's `advanced-cache.php` and copies settings already marked 3.24.3, so WP Rocket's
+  upgrade does not run on www: regenerate www's `advanced-cache.php` after a WP Rocket version change (steps in ops
+  `wordpress/incident-2026-12-03/CHANGES.md`). A plain settings save does not rewrite it.
