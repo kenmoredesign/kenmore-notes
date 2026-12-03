@@ -877,3 +877,6 @@ Report: `/srv/incoming/kenmoredesign/review/incident-2026-12-03/report.md`.
   **Deploy caveat:** the deploy keeps www's `advanced-cache.php` and copies settings already marked 3.24.3, so WP Rocket's
   upgrade does not run on www: regenerate www's `advanced-cache.php` after a WP Rocket version change (steps in ops
   `wordpress/incident-2026-12-03/CHANGES.md`). A plain settings save does not rewrite it.
+- **2026-12-03 19:38: deploy and refresh no longer copy or check `wp-content/uploads/kd-blog/`** (blog-card images the
+  theme makes on first view; each site keeps its own). Before, www made new ones right after every deploy and the next
+  guard stopped on them. Backups of the previous scripts: `/var/backups/kenmore-ops/kdsites/*.before-2026-12-03`.
