@@ -865,7 +865,7 @@ Report: `/srv/incoming/kenmoredesign/review/incident-2026-12-03/report.md`.
   re-run the step 5 scripts.** KenmoreSAGE no longer has rights on kenmore_dev2.
 - Six unserved wp-configs point at other servers' MySQL: `{corporate,executive,modern,progress}/site_old` and
   `clientsites/2sto/site_old` → 172.104.130.15, `ninjacharge/old` → 134.213.63.17.
-- **dev is locked** (2026-12-03): `conf.d/kenmore-dev-access.conf` geo map (kd-site, Ops, Alex 84.255.31.238 pass) +
+- **dev is locked** (2026-12-03): `conf.d/kenmore-dev-access.conf` geo map (kd-site, Ops, Alex 84.255.31.238 and 88.203.75.216 pass) +
   basic auth `kenmore` (`/etc/nginx/dev.htpasswd`). New people need the password or a line in the geo map.
 - Calendly webhook for www is subscription `68970478-…` (2026-12-03). Calendly refuses two subscriptions for one URL
   (409): rotating its key means delete old, then create. PAT lives only on Ops (`/srv/incoming/kenmoredesign/calendly-pat.txt`).
