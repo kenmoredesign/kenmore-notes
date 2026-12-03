@@ -856,3 +856,18 @@ Report: `/srv/incoming/kenmoredesign/review/incident-2026-12-03/report.md`.
   `wp-rocket/views/cache/advanced-cache.php`).
 - `wp` wrapper refuses `eval`. `wp_wpr_preload_fonts` rows of legitimate visitors keep arriving, a
   few per hour on www.
+
+### 2026-12-03 (later): incident cleanup facts (ops `wordpress/incident-2026-12-03/CHANGES.md`)
+- **MySQL root needs a password**; admin access for root scripts is `mysql --defaults-file=/etc/mysql/debian.cnf`
+  (debian-sys-maint). `validate_password` policy **MEDIUM** (8+, mixed case, digit, special): letters+digits only is refused.
+- All WordPress DB passwords, salts, the 6 www/dev WP passwords, SendPulse pair, Calendly key (www and dev
+  differ) and codex-lb key were rotated 2026-12-03. **Restoring any backup from before then brings old secrets back:
+  re-run the step 5 scripts.** KenmoreSAGE no longer has rights on kenmore_dev2.
+- Six unserved wp-configs point at other servers' MySQL: `{corporate,executive,modern,progress}/site_old` and
+  `clientsites/2sto/site_old` → 172.104.130.15, `ninjacharge/old` → 134.213.63.17.
+- **dev is locked** (2026-12-03): `conf.d/kenmore-dev-access.conf` geo map (kd-site, Ops, Alex 84.255.31.238 pass) +
+  basic auth `kenmore` (`/etc/nginx/dev.htpasswd`). New people need the password or a line in the geo map.
+- Calendly webhook for www is subscription `68970478-…` (2026-12-03). Calendly refuses two subscriptions for one URL
+  (409): rotating its key means delete old, then create. PAT lives only on Ops (`/srv/incoming/kenmoredesign/calendly-pat.txt`).
+- esteban's Linux account locked and expired 2026-12-03 (still in sftpjail).
+- Root on kd-site can't write a file owned by another user in /tmp (protected_regular); root scripts use a private dir.
