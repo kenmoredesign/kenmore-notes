@@ -819,3 +819,40 @@ Scan after round 4 (www, read-only, 2026-12-01; ops `build/orchestrator/verify/a
 the 237 English pages at 390 and 1440 px the `head.blade.php` rule changes the size of one picture only, the Forex
 Agentic top picture on phones (fixed on dev); `.timeline-section` exists on four pages only (Trader's Room, Prop Firm
 Dashboard, both Agentic pages). Translations were not scanned.
+
+## 2026-12-03: incident (www and dev compromised); ops `wordpress/incident-2026-12-03/`
+
+Report: `/srv/incoming/kenmoredesign/review/incident-2026-12-03/report.md`.
+- **Entry, both sites: WP Rocket 3.22.0.2.** The unauthenticated `rocket_beacon` (admin-ajax) stores
+  "preload fonts" in `wp_wpr_preload_fonts`. With **Host Fonts Locally** on, WP Rocket fetches the
+  stored "Google Fonts" CSS (attacker host + `//fonts.googleapis.com/css2/` in the path) and saves
+  each `@font-face` src with `../` traversal, so PHP lands anywhere www-data can write.
+  - Fixed in 3.24.2.
+  - Both switches have been off on www and dev since 2026-12-03 11:50.
+  - `lazyload_css_bg_img` is absent from `wp_rocket_settings` (= off).
+  - Alex holds 3.22.0.2 for about a week.
+- **dev, 2026-11-30 02:37–11:54:** a different group, four webshells, cleaned up by themselves.
+- **www, 2026-12-03 03:43:** 180.245.206.246 dropped the Lumina backdoor, created admin ID 8 and
+  ran gsocket via www-data's crontab until 11:36.
+- Root checks found no root persistence and no other planted files. **Secrets on the whole box count
+  as exposed from 2026-11-30 02:38** (shared www-data pool).
+- **User 7 on www was `esteban`** (removed 2026-10-09). The Linux account `esteban` still exists:
+  it has a password, is in `www-data` and `sftpjail`, and `Match Group sftpjail` enables password SFTP
+  (chroot `dev2`).
+- **Licences (2026-12-03):**
+  - WP Rocket expired 2026-05-02 (`wp_rocket_customer_data`).
+  - ACF Pro active until 2027-12-03.
+  - An Elementor Pro option with `expires 01.01.2030` remains on www/dev, but the plugin is not
+    installed.
+  - broker4/prop4 ACF Pro 6.4.3 unlicensed.
+  - victory: WP Rocket 3.10.8 unlicensed, WPML 4.3.2.
+- **Who uses dev (14-day log):**
+  - Alex 84.255.31.238 (and 88.203.75.216, whose is unconfirmed).
+  - Ops `2a01:4f8:1c16:dcc1::1`/`188.245.16.25`.
+  - kd-site loopback `2a01:4f8:1c1b:5646::1` (WP-Cron, Action Scheduler).
+  - Calendly webhooks hit **www only**; nothing on www loads from dev.
+- `/var/backups/kenmore-ops/kdsites/` holds restore points 10-21, 11-25 and 11-27. All are free of the
+  IOC names; 11-27 passes `unzip -tq`. The restore-point zips leave out `*/cache/*` (e.g.
+  `wp-rocket/views/cache/advanced-cache.php`).
+- `wp` wrapper refuses `eval`. `wp_wpr_preload_fonts` rows of legitimate visitors keep arriving, a
+  few per hour on www.
