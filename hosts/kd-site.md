@@ -926,8 +926,8 @@ changed on www or dev.
   The last site-form contact is 2026-04-27 10:29 and the last email sequence started 10:31: **the forms were
   switched from HubSpot to SendPulse on 27–28 April 2026.** Form contacts 35–48 a month until then; SendPulse held
   593 contacts on 2026-12-04 (Alex). So no large silent loss of leads. In HubSpot 68–87% of form leads were put
-  into an email sequence and 40–60% booked a meeting through HubSpot's booking link; what replaced that after
-  the switch is not known (asked). HubSpot's lead statuses were **not kept up to date** (Alex, 2026-12-04): real
+  into an email sequence and 40–60% booked a meeting through HubSpot's booking link; the sequences were rebuilt
+  in SendPulse (next entry). HubSpot's lead statuses were **not kept up to date** (Alex, 2026-12-04): real
   wins were 2–5 a month until 2026, about 80% from organic search; do not count wins from the export. Write-up: `~/marketing/review-2026-12/orchestrator/HUBSPOT-ADDENDUM.md`.
 - **Content contradiction on www:** the forex list (post 20045) says of Kenmore "Most prop firm implementations
   carry a one-time onboarding fee"; `/prop-firm-faqs/pricing-billing/` says no setup or onboarding fees.
@@ -936,3 +936,22 @@ changed on www or dev.
   0 of 56 "how to start" answers; non-brand answers: Claude web 11/25, Perplexity main models 32/125.
 - **Partner list:** `~/marketing/outreach/partners.csv`, 155 companies (25 verified); Alex's working file, keep
   his four status columns (`tools/refresh_outreach.py` does).
+
+### 2026-12-04 (late): SendPulse read through its API (read-only)
+
+- Keys in `~/.config/claude-seo/marketing.env` (`SENDPULSE_CLIENT_ID` + `SENDPULSE_API_SECRET` give the token;
+  `SENDPULSE_API_ID` does not). Reader: `~/marketing/tools/sendpulse_read.py` (GET, plus the two POST "search"
+  calls `/crm/v1/contacts/get-list` and `/crm/v1/deals/get-list`; refuses everything else; writes no names, emails
+  or phones). SendPulse's API description: `https://login.sendpulse.com/api/crm-service/v1/openapi/en`.
+- 594 contacts, first on 2026-04-28; 13–33 new contacts in every week from 27 July to 4 October 2026. **The
+  2026-10-07 lead-funnel statement "forms did not post until 2026-09-10" is wrong** (kd-lead-funnel REPORT).
+- Nine automations built 23–29 April 2026: Main (746 starts, 1,166 emails), Pre-Demo Generic (182 / 1,108),
+  Post-Demo Prop/Retail (19 / 3 starts), Proposed Prop/Retail (2 / 2), two Future Potential flows not running
+  (0 emails). One pipeline (NEW, Pre-Demo Generic, Post-Demo Prop/Retail, Proposed Prop/Retail, FUTURE POTENTIAL;
+  no won/lost step): 352 deals in NEW, 187 in FUTURE POTENTIAL. No campaigns, chatbots or WhatsApp flows.
+- Calendly bookings sit on the contact as `cal_status` etc.: 146 since April, about 20 a month. Since 2026-10-09
+  (lead-log country) 17 of 27 bookers were in India, Pakistan or Africa and 6 in target regions; HubSpot's
+  booking link had 45–65% from target regions in 2024 – April 2026. The `IP Country` SendPulse stored before
+  2026-11-27 came from the cached page: do not use it.
+- Write-up: `~/marketing/review-2026-12/orchestrator/SENDPULSE-ADDENDUM.md`; plan item S0 in `PLAN-PHASE-2.md`.
+- The marketing repo was pushed to GitHub for the first time on 2026-12-04 (deploy key accepted).

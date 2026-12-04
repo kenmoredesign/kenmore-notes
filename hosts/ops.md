@@ -161,5 +161,6 @@ put the prompt before the `-i` options or end the option list with `--`. Until t
   Only `-search` models search the web. No `citations` field (sources are inline links) and `usage` is zeros.
   220 calls that day through `pplx.py` (one at a time, 8 s apart), no refusal.
 - **Ahrefs** cannot be read by an automated browser from Ops: the login page shows a Cloudflare Turnstile check.
-- The GitHub repo `kenmoredesign/kenmore-marketing` existed on 2026-12-04 evening but refused the deploy key
-  (not added yet); push with `git -C ~/marketing push -u origin main` once it is.
+- The GitHub repo `kenmoredesign/kenmore-marketing` accepts the deploy key since 2026-12-04 late evening; `main`
+  is pushed and tracks `origin/main`. The secrets file also holds `SENDPULSE_API_ID`, `SENDPULSE_CLIENT_ID`,
+  `SENDPULSE_API_SECRET` (read-only use; see kd-site.md, 2026-12-04 late).
