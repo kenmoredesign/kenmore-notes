@@ -156,3 +156,10 @@ put the prompt before the `-i` options or end the option list with `--`. Until t
   inside the sandbox) with a subfolder per session, a `STATUS.md`/`QUESTIONS.md` each. `hc` names must be lower
   case. Four sessions at once (one Fable, three Opus) plus the orchestrator used up the 5-hour limit in about
   80 minutes on 2026-12-04; the Fable audit session was the largest (about 400k tokens of context per step).
+- **Perplexity proxy, tested 2026-12-04:** 24 model ids in pairs `X` / `X-search` (perplexity-best, claude-sonnet-5.5,
+  gpt-6.2-sol, gemini-4-neon, grok-4.7 and their `-think` variants, kimi-k3-think, nemotron-3.5-super, glm-5.3-think).
+  Only `-search` models search the web. No `citations` field (sources are inline links) and `usage` is zeros.
+  220 calls that day through `pplx.py` (one at a time, 8 s apart), no refusal.
+- **Ahrefs** cannot be read by an automated browser from Ops: the login page shows a Cloudflare Turnstile check.
+- The GitHub repo `kenmoredesign/kenmore-marketing` existed on 2026-12-04 evening but refused the deploy key
+  (not added yet); push with `git -C ~/marketing push -u origin main` once it is.

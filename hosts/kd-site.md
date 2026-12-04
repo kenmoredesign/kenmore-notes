@@ -918,3 +918,21 @@ changed on www or dev.
   running on 12-04. Translations were first shown by Google on 2026-06-18.
 - Dates owed: GA4 for 4 Dec (2026-12-05), Search Console hack checks again (2026-12-11), before/after of the
   27 Nov build from 2026-12-28 (`~/marketing/NEXT-AUDIT-PROMPT.md`).
+
+### 2026-12-04 (evening): lead history from the HubSpot export, AI panel, partner list
+
+- **HubSpot export** (Alex): `/srv/incoming/kenmoredesign/all-contacts hubspot.csv`, 2,720 contacts, 2020-02-10 →
+  2026-04-27. Personal data: never copy it; counts only, with `~/marketing/tools/hubspot_aggregate.py`.
+  The last site-form contact is 2026-04-27 10:29 and the last email sequence started 10:31: **the forms were
+  switched from HubSpot to SendPulse on 27–28 April 2026.** Form contacts 35–48 a month until then; SendPulse held
+  593 contacts on 2026-12-04 (Alex). So no large silent loss of leads. In HubSpot 68–87% of form leads were put
+  into an email sequence and 40–60% booked a meeting through HubSpot's booking link; what replaced that after
+  the switch is not known (asked). "Won" form leads: 4–5 a year for 2021–2023, none for 2024–2025, one in April
+  2026. Write-up: `~/marketing/review-2026-12/orchestrator/HUBSPOT-ADDENDUM.md`.
+- **Content contradiction on www:** the forex list (post 20045) says of Kenmore "Most prop firm implementations
+  carry a one-time onboarding fee"; `/prop-firm-faqs/pricing-billing/` says no setup or onboarding fees.
+- **AI panel baseline 2026-12-04:** 30 fixed questions (`~/marketing/review-2026-12/D-ai-visibility/panel/panel-v1.json`,
+  never edit), 245 answers (Claude with and without web search, 12 Perplexity-search models). Kenmore named in
+  0 of 56 "how to start" answers; non-brand answers: Claude web 11/25, Perplexity main models 32/125.
+- **Partner list:** `~/marketing/outreach/partners.csv`, 155 companies (25 verified); Alex's working file, keep
+  his four status columns (`tools/refresh_outreach.py` does).
