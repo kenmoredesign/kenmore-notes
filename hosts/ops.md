@@ -133,3 +133,26 @@ Playwright and Chromium copied into the job folder with `PLAYWRIGHT_BROWSERS_PAT
 Codex's `-i` takes several values and swallows the prompt argument that follows it. Without `--ref` the same prompt
 renders normally (`imagegen check` OK, ChatGPT login). Fix for the wrapper (root-owned, `/usr/local/lib/kenmore-ops/imagegen`):
 put the prompt before the `-i` options or end the option list with `--`. Until then describe the style in words.
+
+## Marketing repo, marketing secrets, claude-seo 2.7.1 (2026-12-04)
+
+- **`~/marketing`** = repo kenmore-marketing (`git@github-marketing:kenmoredesign/kenmore-marketing.git`), wired like
+  kenmore-notes: deploy key `~/.ssh/gh-marketing`, alias `github-marketing` in ops `ssh_config`, key in
+  `bootstrap.sh`'s loop and the ops README (ops changes uncommitted on 2026-12-04). On 2026-12-04 the GitHub repo
+  did not exist yet: three local commits wait for the first push. Raw data (`raw/`, `input/`, `shared/context/`)
+  is git-ignored there.
+- **Marketing secrets:** `~/.config/claude-seo/marketing.env` (600): `PPLX_BASE_URL`, `PPLX_API_KEY`, `AHREFS_EMAIL`,
+  `AHREFS_PASSWORD`. It sits in that folder because the `seo` sandbox profile mounts it read-only; no sandbox change
+  was needed. Read only through `~/marketing/review-2026-12/shared/tools/mkt_secrets.py` (prints filled/EMPTY).
+- **Perplexity proxy:** `http://100.85.194.92:2465/v1` on jenny (OpenAI-style API, a personal subscription):
+  401 without a key, reachable from Ops and from inside the sandbox. Paced client:
+  `~/marketing/review-2026-12/shared/tools/pplx.py` (untested against the proxy until the key is set).
+- **claude-seo 2.7.1** (was 2.6.2) since 2026-12-04 14:30 UTC, commit `b209a09`. After a plugin update run
+  `<plugin>/scripts/claude-seo setup` on the host, or every script exits with "runtime is not ready" (the `seo`
+  sandbox cannot do it). New hooks: PostHog MCP limited to read-only commands (`execute-sql` SELECT/WITH and a few
+  lookups), file tools refused on `~/.config/claude-seo/`. Backup of 2.6.2:
+  `~/.local/state/claude-seo-backup-2.6.2-20261204/`. Review and undo: `~/marketing/review-2026-12/PLUGIN-UPDATE.md`.
+- **Running several sandboxed sessions on one job:** one shared job folder below the repo root (so `.git` is not
+  inside the sandbox) with a subfolder per session, a `STATUS.md`/`QUESTIONS.md` each. `hc` names must be lower
+  case. Four sessions at once (one Fable, three Opus) plus the orchestrator used up the 5-hour limit in about
+  80 minutes on 2026-12-04; the Fable audit session was the largest (about 400k tokens of context per step).

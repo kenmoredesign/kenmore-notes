@@ -880,3 +880,41 @@ Report: `/srv/incoming/kenmoredesign/review/incident-2026-12-03/report.md`.
 - **2026-12-03 19:38: deploy and refresh no longer copy or check `wp-content/uploads/kd-blog/`** (blog-card images the
   theme makes on first view; each site keeps its own). Before, www made new ones right after every deploy and the next
   guard stopped on them. Backups of the previous scripts: `/var/backups/kenmore-ops/kdsites/*.before-2026-12-03`.
+
+### 2026-12-04: marketing review of kenmoredesign.com (read-only), facts worth keeping
+
+Job: marketing repo `~/marketing` (kenmore-marketing), `review-2026-12/`; one page in `SUMMARY.md`, plan in
+`PLAN-PHASE-2.md`, open list in `OPEN-ITEMS.md` (replaces ops `wordpress/seo-2026-11/OPEN-ITEMS.md`). Nothing was
+changed on www or dev.
+
+- **www after the 2026-12-03 deploy (checked 2026-12-04):** the six round 3/4 theme files have the same md5 on www
+  and dev; WP Rocket 3.24.3; `$rocket_cache_mandatory_cookies = ''`. A re-crawl of all 2,826 URLs without cookies:
+  all 200, all from the cache (median first byte 0.13 s), all self-canonical.
+- **Lead log:** table `leadlog_kenmore_sage` on www, first row 2026-10-09. Its `country` column is Cloudflare's
+  header at submit time (reliable); the payload's `ip_country`/`first_page` were frozen by the cached page until
+  2026-11-27; `_request.{ip_country,first_page,ref_site}` exist since then. The `wp` wrapper's name for www is
+  `site`. Export without names, emails, phones or messages: `ssh kd-site 'sudo /usr/local/lib/kenmore-ops/wp site
+  db query' < ~/marketing/tools/leadlog-no-pii.sql`. 105 real enquiries 2026-10-09 → 12-04 (about 13 a week).
+- **Lead path history:** archived copies of `actions.js` show the forms posting to HubSpot (portal 7135267) until at
+  least 2026-02-06 and to the site's own handler (SendPulse) by 2026-04-28. PostHog shows submits being handled in
+  July–August 2026, so the 2026-10-07 statement "forms did not post until 2026-09-10" is not confirmed; open until
+  Alex sends SendPulse/HubSpot counts (marketing `review-2026-12/A-performance/evidence/q1-lead-form-evidence.md`).
+- **nginx logs:** www logs to `/var/log/nginx/access.log` (vhost `000-default`), readable by claude (group `adm`),
+  14 rotations = 15 days; client address from `CF-Connecting-IP`. AI crawler / referral extract:
+  `ssh kd-site 'zcat -f /var/log/nginx/access.log*' | python3 -I ~/marketing/tools/ai-log-extract.py --out <dir>`.
+  Claude Code's WebFetch arrives as `Claude-User` from Anthropic's addresses, not from Ops.
+- **Tag manager (GTM-TZW9SC6J v12):** the WhatsApp/Telegram click triggers look for `wa.me/16173814194` and
+  `t.me/KenmoreDesignLLC`; the site links to `wa.me/16178580644` and `t.me/KenmoreDesign`, so GA4 has counted no
+  click since November. No success event exists for a form submit (`Submit_form` fires on the click).
+- **Exposure, not fixed:** `/wp-json/wp/v2/users` lists the six author logins (incl. `admin`); no security headers;
+  `chat.kenmoredesign.com` login page indexable; `web.kenmoredesign.com` still resolves (A → 54.77.213.9, an EC2
+  address in eu-west-1 that does not answer on 80/443).
+- **Content facts:** English `/support-guides/<child>/` pages are password-protected and `noindex`; their 99
+  translations are password-protected but `index, follow`. The prop FAQ hub is headed "FOR ESTABLISHED PROP FIRMS".
+  Price ("from USD 1,500/month, free setup") is on `/forex-solutions/forex-crm-pricing/` and two more pages only.
+  `/ku/` is still announced as `ckb`. Two translated posts print "Array" (Spanish KYC/AML post, French mobile-app post).
+- **Google:** March 2026 core update 2026-03-27 → 04-08 (the step in the commercial pages), May 2026 core update
+  05-21 → 06-02, November 2026 core update 11-10 → 11-24, "December 2026 core update" announced 11-24 and still
+  running on 12-04. Translations were first shown by Google on 2026-06-18.
+- Dates owed: GA4 for 4 Dec (2026-12-05), Search Console hack checks again (2026-12-11), before/after of the
+  27 Nov build from 2026-12-28 (`~/marketing/NEXT-AUDIT-PROMPT.md`).
