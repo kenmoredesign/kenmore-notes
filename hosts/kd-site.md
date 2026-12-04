@@ -927,8 +927,8 @@ changed on www or dev.
   switched from HubSpot to SendPulse on 27–28 April 2026.** Form contacts 35–48 a month until then; SendPulse held
   593 contacts on 2026-12-04 (Alex). So no large silent loss of leads. In HubSpot 68–87% of form leads were put
   into an email sequence and 40–60% booked a meeting through HubSpot's booking link; what replaced that after
-  the switch is not known (asked). "Won" form leads: 4–5 a year for 2021–2023, none for 2024–2025, one in April
-  2026. Write-up: `~/marketing/review-2026-12/orchestrator/HUBSPOT-ADDENDUM.md`.
+  the switch is not known (asked). HubSpot's lead statuses were **not kept up to date** (Alex, 2026-12-04): real
+  wins were 2–5 a month until 2026, about 80% from organic search; do not count wins from the export. Write-up: `~/marketing/review-2026-12/orchestrator/HUBSPOT-ADDENDUM.md`.
 - **Content contradiction on www:** the forex list (post 20045) says of Kenmore "Most prop firm implementations
   carry a one-time onboarding fee"; `/prop-firm-faqs/pricing-billing/` says no setup or onboarding fees.
 - **AI panel baseline 2026-12-04:** 30 fixed questions (`~/marketing/review-2026-12/D-ai-visibility/panel/panel-v1.json`,
