@@ -955,3 +955,10 @@ changed on www or dev.
   2026-11-27 came from the cached page: do not use it.
 - Write-up: `~/marketing/review-2026-12/orchestrator/SENDPULSE-ADDENDUM.md`; plan item S0 in `PLAN-PHASE-2.md`.
 - The marketing repo was pushed to GitHub for the first time on 2026-12-04 (deploy key accepted).
+- **SendPulse automation emails (2026-04-28 → 12-04):** 2,424 sent, 2,302 delivered, 44% opened, 7% clicked, no
+  spam complaints; the pre-demo chasers get 23–36% opens and 1–5% clicks. Per-email statistics come from
+  `GET /a360/stats/email/<block id>/group-stat`. SPF and SendPulse's DKIM (`sign._domainkey`) are published;
+  **kenmoredesign.com has no DMARC record.**
+- **Alex, 2026-12-04:** most booked demos take place and most are time-wasters; HubSpot's chasers worked much
+  better; emails for the "Future Potential" step are on his list. The serious website prospects of Oct–Dec 2026
+  came from the UAE by a direct link to `/demo/` (Calendly tag `kd-demo-page`) and booked within minutes.
