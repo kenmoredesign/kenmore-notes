@@ -962,3 +962,54 @@ changed on www or dev.
 - **Alex, 2026-12-04:** most booked demos take place and most are time-wasters; HubSpot's chasers worked much
   better; emails for the "Future Potential" step are on his list. The serious website prospects of Oct–Dec 2026
   came from the UAE by a direct link to `/demo/` (Calendly tag `kd-demo-page`) and booked within minutes.
+
+### 2026-12-06: start of marketing phase 2 (planning only; nothing changed on www or dev)
+
+- **Alex's decisions, 2026-12-06** (full list: `~/marketing/PLAN-PHASE-2.md`, "Decisions that are yours"):
+  Persian stays, with its lead form (aimed at Persian speakers outside Iran). `wa.me/16178580644` and
+  `t.me/KenmoreDesign` are the right handles. Kenmore Design belongs in the forex list's "all six major platforms"
+  group (the logos were missing when the article was written). Kurdish (`/ku/`) may be removed completely if it
+  does no SEO harm. **Leads who still need a platform, a payment provider or a licence are valuable** (he refers
+  them to partners, partners refer back): no text words "we don't do that" as a refusal, and the form records what
+  the lead still needs.
+- **One wording per fact: `~/marketing/FACTS.md`** (draft, waiting for Alex's approval on 2026-12-06). The CRM
+  from us; platform and payment provider from the client or through partners at no cost; company set-up, licences
+  and bank accounts through partners; not a payment provider, the CRM has a built-in payment system aggregator;
+  live in two weeks or less from hand-over of the materials; from USD 1,500 a month, free set-up, forex and prop
+  alike; seven platforms (MT4, MT5, cTrader, TradeLocker, DXtrade, Match-Trader, xOpenHub), new ones when a client
+  needs one; "2.5M+" = traders using the clients' systems daily. Every later text uses that file.
+- **dev and www are identical on 2026-12-06** (read-only compare, method of seo-2026-11 README phase 0): 4,329
+  posts/pages/menu items by content checksum, 499,633 postmeta rows, 17,488 theme and plugin files, uploads since
+  mid-October. Nothing built is waiting for a deploy.
+- **The October lead-form audit (`sites/kd-lead-funnel/REPORT.md`, "Remaining fixes, ranked") is still the open
+  website work.** State in the www theme on 2026-12-06: fix 1 done (2026-10-09); fix 3 done (2026-11-26; referrer
+  not yet sent to SendPulse); fix 4 not done (`actions.js` has no `dataLayer` or `posthog` call); fix 5 not done
+  (`jquery.validate` still from cdnjs.cloudflare.com, `<form action="#" class="contact_form">` without `method`);
+  no error shown on a failed submit; fix 2 (mail transport), 6 (server-side checks), 9 (logs), 10 (Contact Form 7
+  6.1.7 still active; mu-plugin `populate-utm-fields.php` is a Forminator leftover) not done; no retention rule on
+  the lead log (129 rows). List with what each needs: `~/marketing/UNFINISHED-WEB-WORK.md`.
+- **Lead form, as read on www:** one partial `sage/resources/views/partials/form.blade.php`; `form_context` is
+  `demo` or `pdf_download`; `sage/app/actions.php` maps fields to SendPulse attributes in `$attr_map`;
+  `KD_CALENDLY_DEMO_UTM_SOURCE = 'kd-demo-page'` is how the Calendly webhook tells `/demo/` bookings from form
+  bookings (the `/demo/` embed hard-codes that `utm_source`; the pop-up after a form passes no UTM). `actions.js`
+  keeps `firstPage` (full URL, so UTM values are inside it) and `refSite` cookies. "Book a Demo" in the header is
+  `<a href="#" data-modal="#contacts-modal">` on every page. The 2026-09-10 fix is described in a comment in
+  `sage/app/setup.php` (validation script was loaded before jQuery).
+- **`/ku/`:** 235 URLs; 230 are the English path with `/ku` in front (exceptions: `/ku/demo-videos/` and four
+  posts ending `-9`). Search Console 2025-08-07 → 2026-12-03: 3 clicks, 1,494 impressions (first in June 2026) of
+  about 9,800 site clicks; no enquiry from a `/ku/` page in the lead log; no outside referrer in 15 days of logs.
+  Removal plan (nothing removed): `~/marketing/plans/10-kurdish-removal.md`; query: `~/marketing/tools/gsc_ku.py`.
+- **Mail DNS, 2026-12-06:** SPF `include:_spf.google.com include:mxsspf.sendpulse.com include:amazonses.com ~all`;
+  MX Google; DKIM published for Google (`google._domainkey`) and SendPulse (`sign._domainkey`); no `_dmarc`.
+  `web.kenmoredesign.com` still → 54.77.213.9. `/wp-json/wp/v2/users` answers 200 to anyone; `/?author=1` 301s
+  to the home page.
+- **Forex list (post 20045) on www:** its Kenmore Design entry still says "Most prop firm implementations carry a
+  one-time onboarding fee" (cons) and quotes the prop FAQ as it was before the 2026-11-13 copy change; drafted
+  corrections: `~/marketing/drafts/forex-list-corrections.md`. The mobile-app update of 2026-11-25 is live
+  (table says "iOS, Android", score 96.88).
+- Mobile app pages: translated in 11 languages and live; both English pages (20266, 20276) carry a stale
+  `_kt_source_hash`, so their next normal save re-translates everything. `/ja/changelog/` and `/ku/changelog/`
+  serve the English page (no translation exists).
+- **Marketing repo layout since 2026-12-06:** `ROADMAP.md` and `ROADMAP.html` are built from `roadmap.json` by
+  `tools/build_roadmap.py` (edit the JSON only; a done task gets `"done": "<date>"`); detailed plans in `plans/`;
+  `OPEN-ITEMS.md` is the only place for open questions.

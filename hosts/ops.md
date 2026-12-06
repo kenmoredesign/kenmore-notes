@@ -164,3 +164,8 @@ put the prompt before the `-i` options or end the option list with `--`. Until t
 - The GitHub repo `kenmoredesign/kenmore-marketing` accepts the deploy key since 2026-12-04 late evening; `main`
   is pushed and tracks `origin/main`. The secrets file also holds `SENDPULSE_API_ID`, `SENDPULSE_CLIENT_ID`,
   `SENDPULSE_API_SECRET` (read-only use; see kd-site.md, 2026-12-04 late).
+
+- **2026-12-06: where the claude-seo scripts are on the host.** `~/claude-seo` exists only inside an `agent-run
+  --profile seo` sandbox. From the orchestrator's own shell the plugin's scripts (`google_auth.py` and the rest)
+  are in `~/.claude/plugins/marketplaces/agricidaniel-claude-seo/scripts`; run them with
+  `~/.local/share/claude-seo/.venv/bin/python`. `~/marketing/tools/gsc_ku.py` tries both paths.
