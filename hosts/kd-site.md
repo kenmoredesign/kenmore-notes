@@ -969,6 +969,13 @@ changed on www or dev.
   name without its own record resolves there: `web`, `help`, `sage`, `mail`, any made-up name. 54.77.213.9 is EC2
   eu-west-1 and answered on none of 80, 443, 22, 25 on 2026-12-07. Advice given to Alex: delete the wildcard
   (`~/marketing/plans/6-security-hygiene.md`). Check after he does: `dig web.kenmoredesign.com` empty.
+- **Later the same day Alex deleted the wildcard and the `ditto` record and switched on DMARC** (he confirmed the
+  EC2 server no longer exists and that `help` is not in use). Confirmed from outside at Cloudflare's name server,
+  1.1.1.1 and 8.8.8.8: `web`, `help`, `sage`, `ditto` and a made-up name are NXDOMAIN; `www`, apex, `dev`, `dev2`,
+  `tour`, `chat` and MX unchanged; `_dmarc` = `v=DMARC1; p=none` with reports to Cloudflare DMARC Management
+  (first report to read from 2026-12-21). The nginx vhost for `ditto.kenmoredesign.com` is still on kd-site
+  (proxy to port 3000, nothing listening); removing it needs a root window. The lines below describe the zone as
+  exported before these changes.
 - Own records: `www`, apex, `dev`, `dev2`, `tour`, `ditto` → 78.47.190.199 (kd-site), `chat` → 49.12.224.143,
   all proxied. MX Google. TXT: SPF, Google DKIM, SendPulse DKIM (`sign`), google-site-verification. Three Amazon
   SES DKIM CNAMEs (one key live, two revoked on 2026-12-07). No `_dmarc` yet.
