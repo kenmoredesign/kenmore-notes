@@ -972,12 +972,24 @@ changed on www or dev.
   does no SEO harm. **Leads who still need a platform, a payment provider or a licence are valuable** (he refers
   them to partners, partners refer back): no text words "we don't do that" as a refusal, and the form records what
   the lead still needs.
-- **One wording per fact: `~/marketing/FACTS.md`** (draft, waiting for Alex's approval on 2026-12-06). The CRM
-  from us; platform and payment provider from the client or through partners at no cost; company set-up, licences
-  and bank accounts through partners; not a payment provider, the CRM has a built-in payment system aggregator;
-  live in two weeks or less from hand-over of the materials; from USD 1,500 a month, free set-up, forex and prop
-  alike; seven platforms (MT4, MT5, cTrader, TradeLocker, DXtrade, Match-Trader, xOpenHub), new ones when a client
-  needs one; "2.5M+" = traders using the clients' systems daily. Every later text uses that file.
+- **One wording per fact: `~/marketing/FACTS.md`, approved by Alex on 2026-12-07 with changes** (the draft of
+  2026-12-06 said "we introduce you to our partners at no cost"; he does not want client texts to say that we
+  refer anyone on). As approved: the CRM from us; the client also needs a trading platform and a way to take
+  deposits; **we assist the client in getting everything they do not have yet** (platform, payments, company
+  set-up, licences, bank accounts) and they can start with us before it is all in place; a payment provider is
+  not a condition (crypto and bank wires work). Not a payment provider; how funds are processed depends on the
+  client's operations (PSPs, local depositors, physical location, crypto, bank wires); the CRM's payment system
+  aggregator has **250+ integrations ready** and a provider not on the list is integrated in a few days (never
+  "two included"). Live in two weeks or less from hand-over of the materials (domain, Cloudflare access,
+  platform API access, payment-provider credentials). From USD 1,500 a month, free set-up, no revenue share, no
+  per-account fees, billing from the day the system is operational, forex and prop alike; **no other price in any
+  text** (no module prices, no mobile app price). Seven platforms (MT4, MT5, cTrader, TradeLocker, DXtrade,
+  Match-Trader, xOpenHub), new ones when a client needs one. "2.5M+" = individual traders logging in to the
+  clients' systems per day, each counted once. "135+ countries", "since 2007" / "19+ years", "24/7 human support"
+  confirmed. Site texts this rules out are listed in that file ("What must not appear any more"): among them
+  "250+ PSP integrations, two included" and "Kenmore does not provide the trading platform" in `/agent-guide.md`,
+  and "You bring the trading platform license and a payment provider" on `/guides/`. Not confirmed by him:
+  "fixed monthly fee", "no per-transaction fees" (`/llms.txt`, `/agent-guide.md`).
 - **dev and www are identical on 2026-12-06** (read-only compare, method of seo-2026-11 README phase 0): 4,329
   posts/pages/menu items by content checksum, 499,633 postmeta rows, 17,488 theme and plugin files, uploads since
   mid-October. Nothing built is waiting for a deploy.
