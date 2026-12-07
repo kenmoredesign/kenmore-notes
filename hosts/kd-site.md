@@ -985,6 +985,19 @@ changed on www or dev.
 - SQL through the wp wrapper: a `REGEXP` with look-arounds over `post_content` hits MySQL's regex time limit
   (error 3699); nested `REPLACE` plus `LIKE` does the same job.
 
+### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
+
+- Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
+  http.cookie contains "wordpress_logged_in"` → Block. From outside: the plain path, `/users/1`, trailing slash,
+  encoded letter and double slash answer 403; upper case gets WordPress's 404.
+- **Login names still come out** (200, six accounts) through `/?rest_route=/wp/v2/users` and
+  `/index.php?rest_route=…` (the rule reads the path only), with any made-up cookie named `wordpress_logged_in…`
+  (the rule passes it, WordPress answers anyone), through `/wp-json/wp/v2/posts?_embed=author` and through
+  `/wp-json/oembed/1.0/embed?url=<post>` (`author_url` holds the slug). No author sitemap; `/?author=1` → home.
+- Lesson for later rules: a cookie-name exception at the edge can be imitated; the closing fix is in WordPress
+  (users routes, embedded author and oEmbed author for visitors who are not logged in). Planned in
+  `~/marketing/plans/6-security-hygiene.md` part B, to ship with the dev build of plans 3 and 4. Not built yet.
+
 ### 2026-12-06: start of marketing phase 2 (planning only; nothing changed on www or dev)
 
 - **Alex's decisions, 2026-12-06** (full list: `~/marketing/PLAN-PHASE-2.md`, "Decisions that are yours"):
