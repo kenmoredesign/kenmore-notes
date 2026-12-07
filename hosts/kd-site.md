@@ -985,6 +985,59 @@ changed on www or dev.
 - SQL through the wp wrapper: a `REGEXP` with look-arounds over `post_content` hits MySQL's regex time limit
   (error 3699); nested `REPLACE` plus `LIKE` does the same job.
 
+### 2026-12-07: lead form, tracking and user-list fix BUILT ON DEV (not deployed; www unchanged)
+
+Job folder: ops `wordpress/lead-form-2026-12/` (brief, stage reports, `CHANGES.md`, `REVERT.md`, `apply-dev.sh`,
+`revert-dev.sh`, `qa/`). Plans: `~/marketing/plans/3-demo-calendar.md` ("Built on dev"), `4-tracking.md`, `6-…` part B.
+Alex's go that day; a sandboxed builder (`agent-run --profile ssh`) did the work in three stages; Alex deploys by hand.
+
+- **On dev (sage theme), 12 files:** new `app/lead-form.php`, `app/rest-users.php`, `resources/assets/kd-lead-form.css`,
+  `resources/assets/vendor/jquery-validate-1.19.1/jquery.validate.min.js`; changed `app/actions.php`, `app/setup.php`,
+  `resources/functions.php` (line 62 loads the two new PHP files), `resources/assets/actions.js`,
+  `partials/form.blade.php`, `partials/header.blade.php`, `partials/footer.blade.php`, `template.menu-partners.blade.php`.
+  Options `kt_string_i18n`, `kt_string_locked`, `kt_theme_strings`: 14 new texts with 11 translations. No post saved.
+- **Form:** two questions on every placement (also the PDF forms): `buyer_type` (radio, required; five fixed English
+  values) and `still_needs[]` (ticks). Lists and wordings are constants at the top of `actions.php`. Two option labels
+  ("a trading platform", "a website") are translated by the theme (`KD_OPTION_LABELS`), not by kenmore-translate,
+  whose plain `str_replace` would rewrite the same letters inside Turkish and Kurdish sentences.
+- **Handler:** values go into the lead log's `payload` JSON (no table change) and to SendPulse as "Buyer Type",
+  "Still Needs", "UTM Source", "UTM Medium", "UTM Campaign", "Referrer" (text). **SendPulse creates a contact field it
+  does not know by itself** (seen: four created at the first test lead). A refused contact is sent once more without
+  the new fields (`created_partial`). The reply carries `X-KD-Lead: ok | ok-no-calendar | failed`; "something else"
+  gets a thank-you and no calendar; a failed lead gets an error text with the WhatsApp and Telegram links.
+- **Script:** events `lead_submit_ok` / `lead_submit_error` to `dataLayer` and PostHog (form kind, page type, buyer
+  type, reason; nothing typed). Cookie `kdUtm` (last tagged link, 90 days) follows the cookie banner
+  (`kd_consent=1a`, or `window.kdc.out`); without it the handler reads UTM from the posted `page_url`.
+- **Calendly:** the marker moved to `utm_content` (`kd-demo-page` on `/demo/`, `kd-form-popup` after a form); the
+  webhook accepts the old `utm_source=kd-demo-page` too and writes the visitor's UTM values on a contact it creates
+  itself. The `/demo/` pages are not edited: an inline script is added by a `the_content` filter.
+- **User list:** for visitors who are not logged in, `rest_endpoints` drops `/wp/v2/users*`, `rest_prepare_*` drops
+  the author link, `oembed_response_data` names the site. Checked on dev with a made-up cookie: 404, no author.
+  Five of six accounts still show their login as display name (Alex's to change).
+- **Part C (job pages 22 + children, API pages 821 + children, post 9109) is installed and OFF:** `KD_PAGE_KINDS` in
+  `app/lead-form.php` is empty until Alex confirms the list and the hr@ address.
+- **Tests:** 55 Playwright checks in capture mode (`qa/test-lead-form.js`), five real submissions on dev (lead log
+  rows 64–68; SendPulse test contacts 45337848, 45337867, 45337875, 45337907 for Alex to delete), revert rehearsed
+  and fingerprinted. The old suite `sites/kd-lead-funnel/forms.js` no longer passes its "valid submit" without a
+  buyer type: use the job folder's script.
+
+**Lessons for the next theme job on kd-site:**
+
+- **WP Rocket serves its own minified copy of theme scripts on plain addresses** (`wp-content/cache/min/1/…`, with
+  `defer`) and keeps a copy as long as the file exists; `?nc=` bypasses it. On 2026-12-07 dev still served the
+  `actions.js` copy of 2026-12-01 after the build. **Test a plain address too, after the cache is cleared.** On dev
+  only wp-admin can clear it (WP Rocket › Clear cache): `wp rocket clean` does not exist in 3.24.3 and the cache
+  folder is closed to `claude`. On www the deploy script empties the cache folders itself.
+- The wp wrapper refuses `eval-file` ("it can print credentials or run arbitrary code"). A logged-in REST check has
+  to be done by a person in wp-admin.
+- With the validate script missing, the browser blocks a plain submit: the hidden `im` field is `required`
+  ("An invalid form control with name='im' is not focusable"). Not fixed.
+- dev's cookie banner treats the Ops box (Germany) as inside the consent region: tests that need tags or the UTM
+  cookie must click Accept (`.kdc-y`) or set `kd_consent=1a`.
+- My slip that day: I wrote a check file to `/tmp` on kd-site (removed at once) and printed the first 12 characters
+  of dev's one-hour SendPulse token while checking the transient. Read a transient's state with a length or a
+  yes/no, never its value.
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
