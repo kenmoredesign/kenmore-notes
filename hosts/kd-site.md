@@ -963,6 +963,21 @@ changed on www or dev.
   better; emails for the "Future Potential" step are on his list. The serious website prospects of Oct–Dec 2026
   came from the UAE by a direct link to `/demo/` (Calendly tag `kd-demo-page`) and booked within minutes.
 
+### 2026-12-07: DNS zone of kenmoredesign.com (from Alex's Cloudflare export; nothing changed by a session)
+
+- **There is no `web` record.** The zone has a wildcard `*.kenmoredesign.com A 54.77.213.9` (DNS only), so every
+  name without its own record resolves there: `web`, `help`, `sage`, `mail`, any made-up name. 54.77.213.9 is EC2
+  eu-west-1 and answered on none of 80, 443, 22, 25 on 2026-12-07. Advice given to Alex: delete the wildcard
+  (`~/marketing/plans/6-security-hygiene.md`). Check after he does: `dig web.kenmoredesign.com` empty.
+- Own records: `www`, apex, `dev`, `dev2`, `tour`, `ditto` → 78.47.190.199 (kd-site), `chat` → 49.12.224.143,
+  all proxied. MX Google. TXT: SPF, Google DKIM, SendPulse DKIM (`sign`), google-site-verification. Three Amazon
+  SES DKIM CNAMEs (one key live, two revoked on 2026-12-07). No `_dmarc` yet.
+- The www database still names two wildcard-only hosts, both dead: `help.kenmoredesign.com` (`_menu_item_url` of
+  menu items 1097 "Guides" and 1274 "Resources", and one post) and `sage.kenmoredesign.com` (old sender address
+  in form settings and one option).
+- SQL through the wp wrapper: a `REGEXP` with look-arounds over `post_content` hits MySQL's regex time limit
+  (error 3699); nested `REPLACE` plus `LIKE` does the same job.
+
 ### 2026-12-06: start of marketing phase 2 (planning only; nothing changed on www or dev)
 
 - **Alex's decisions, 2026-12-06** (full list: `~/marketing/PLAN-PHASE-2.md`, "Decisions that are yours"):
