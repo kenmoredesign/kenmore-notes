@@ -994,6 +994,10 @@ changed on www or dev.
   `/index.php?rest_route=…` (the rule reads the path only), with any made-up cookie named `wordpress_logged_in…`
   (the rule passes it, WordPress answers anyone), through `/wp-json/wp/v2/posts?_embed=author` and through
   `/wp-json/oembed/1.0/embed?url=<post>` (`author_url` holds the slug). No author sitemap; `/?author=1` → home.
+- Later the same day Alex widened the rule: `(path contains "/wp-json/wp/v2/users" or (query contains "rest_route"
+  and query contains "users")) and not cookie contains "wordpress_logged_in"`. Now 403 as well: `?rest_route=`
+  plain, with encoded slashes, `/users/1`, `index.php?rest_route=`. Still 200 with the list: `rest_route=/wp/v2/user%73`
+  (Cloudflare compares the query string undecoded), the made-up cookie, `_embed=author`, oEmbed.
 - Lesson for later rules: a cookie-name exception at the edge can be imitated; the closing fix is in WordPress
   (users routes, embedded author and oEmbed author for visitors who are not logged in). Planned in
   `~/marketing/plans/6-security-hygiene.md` part B, to ship with the dev build of plans 3 and 4. Not built yet.
