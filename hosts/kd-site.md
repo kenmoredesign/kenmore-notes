@@ -1070,6 +1070,9 @@ job pages and the trader post lose the demo form, API pages keep it. On dev sinc
 are now "Alex S.", "Adil K.", "Nat J." on dev. The editor's Author list works with the
 user-list fix (Alex's screenshot). dev's cache needs another clear by Alex before the last run.
 
+After Alex's second cache clear (12:03 UTC) the plain-address runs passed (48 part C checks,
+55 form checks): dev is ready for his review and deploy.
+
 **A sandboxed worker's Claude login can expire overnight** ("Login expired, please run
 /login", `hc` shows it as blocked on auth). A new `agent-run` gets a fresh login; keep the job
 folder complete enough (brief, reports, CHANGES) for a new worker to continue.
