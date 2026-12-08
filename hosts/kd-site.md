@@ -1061,6 +1061,50 @@ Alex's go that day; a sandboxed builder (`agent-run --profile ssh`) did the work
   user-list fix has to be made in the editor (Posts › a post › panel "Post" › "Author"). Still
   owed by Alex on 2026-12-08.
 
+### 2026-12-08 (later): part C switched on on dev; how translations and language links really work
+
+**Lead-form build, stage 4 (ops `wordpress/lead-form-2026-12/`, not deployed):** Alex decided:
+job pages and the trader post lose the demo form, API pages keep it. On dev since 10:42 UTC:
+`sage/app/lead-form.php` `KD_PAGE_KINDS` = job 22, trader_post 9109; 16 texts in the three
+`kt_string_*` options. www unchanged; 48 browser checks passed. Public names of ids 2, 6, 3
+are now "Alex S.", "Adil K.", "Nat J." on dev. The editor's Author list works with the
+user-list fix (Alex's screenshot). dev's cache needs another clear by Alex before the last run.
+
+**A sandboxed worker's Claude login can expire overnight** ("Login expired, please run
+/login", `hc` shows it as blocked on auth). A new `agent-run` gets a fresh login; keep the job
+folder complete enough (brief, reports, CHANGES) for a new worker to continue.
+
+**Language links and translations (ops `wordpress/language-links-2026-12/reports/stage-1.md`;
+nothing changed yet):**
+
+- The footer language switcher is ACF option `options_footer` (option id 235 on dev): a stored
+  paragraph `#km-lang-switcher` plus a script that puts `/<lang>` in front of the current
+  path. It fails wherever a translation's slug differs from the English one. `hreflang` and
+  canonical tags are right (Polylang, Yoast).
+- **kenmore-translate creates every translation with a suffixed slug** (`-2` … `-12`):
+  `wp_insert_post()` runs before the post has a language, so `polylang-slug` cannot act. The
+  English slug arrives with the first *update* of that translation (next changed save of the
+  English post, or the plugin's "Fix slugs" tool). Three posts were never saved again: 18588,
+  18931, 18932.
+- **Saving an English post in the wp-admin editor while its translation jobs run unlinks the
+  translations created since that editor screen was opened** (Polylang
+  `PLL_Admin_Filters_Post::edit_post()` passes the screen's stale list to
+  `save_translations()`, which replaces the group). The changed text then queues the
+  languages again and a second post is made. That is the origin of the strays 18693 (ku),
+  18699 (fr), 18964 (ko). A command-line save cannot do this.
+- **Two jobs for one English post at once** drop a language from the group's list while the
+  post stays tied to the group (strays 10904, 11218, 11247 of 2026-06-05).
+  `action-scheduler action run <id>` does not hold back the background runner.
+- **"Duplicate This" (duplicate-page 4.5.9) copies the `post_translations` tie.** A published
+  copy's jobs then overwrite the original's translations. Pages 19017, 19018, 19019 are
+  copies of 9750; group 122's eleven translations now belong to 19019, and 9750 has none.
+- Check script (read-only): `language-links-2026-12/tools/check-language-links.sh [site]`.
+- 54 published English posts have a stale `_kt_source_hash`: a normal save of any queues
+  eleven jobs.
+- The redirect plugin (`redirect-redirection` 1.4.0) has no WP-CLI command; a rule is one row
+  in `wp_irrp_redirections` plus 16 in `wp_irrp_redirectionmeta`. `_wp_old_slug` redirects
+  work but ignore the language and need the same date in the address.
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
