@@ -1101,6 +1101,10 @@ nothing changed yet):**
 - Check script (read-only): `language-links-2026-12/tools/check-language-links.sh [site]`.
 - 54 published English posts have a stale `_kt_source_hash`: a normal save of any queues
   eleven jobs.
+- 2026-12-08: Alex added six rules on dev in wp-admin › Redirection › Specific URL
+  Redirections (ids 38 to 43: the six stray translations to the real ones); each answers 301.
+  The screen stores `from` and `to` with the site's domain and `match` as the bare path, so a
+  rule made on dev holds dev's domain until the deploy's search-replace rewrites it.
 - The redirect plugin (`redirect-redirection` 1.4.0) has no WP-CLI command; a rule is one row
   in `wp_irrp_redirections` plus 16 in `wp_irrp_redirectionmeta`. `_wp_old_slug` redirects
   work but ignore the language and need the same date in the address.
