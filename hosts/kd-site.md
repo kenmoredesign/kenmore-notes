@@ -1142,6 +1142,31 @@ After a deploy that changes what a visitor sees after a submit, say in the hand-
 which choice shows what, and test the main path with him. The calendar embed itself is the ACF
 option `options_success_message`, returned by the handler for a created lead.
 
+### 2026-12-08 afternoon: language repair and forex-list corrections ON DEV (not deployed), tags published
+
+- **Tag Manager** container `GTM-TZW9SC6J` is at version 14: GA4 event tags `lead_submit_ok`
+  and `lead_submit_error` (measurement ID `G-13ZZ9P3M3X`, parameters from five data-layer
+  variables); `lead_submit_ok` is a key event in GA4. Tag Manager is loaded only after the
+  cookie banner's Accept (or outside its region); with it loaded `dataLayer.push()` returns a
+  boolean, without it a number. Check script: ops `wordpress/lead-form-2026-12/qa/www-gtm-check.js`.
+- **Language repair on dev** (ops `wordpress/language-links-2026-12/`, `reports/stage-2.md`):
+  new `sage/app/lang-switcher.php` (footer links from Polylang, filter on ACF field
+  `field_5f88396c907f7`), `functions.php` list entry, option `options_footer` cleaned; 33
+  translations renamed to the English slug; six strays drafted; group 122 mended; 29 new
+  case-study translations (posts 20429 to 20457, groups 674 to 676, no Kurdish).
+  Failed: `[19017,"ar"]` twice (translation service returned truncated JSON) and
+  `[19880,"ja"]` (timeout). Post 13232 (no language) left published; it answers 404.
+- **WP-CLI saves without `--user=<administrator>` strip inline `<style>` and `<script>` from
+  post content** (kses). Any `wp post update` of content on this site needs `--user=`.
+- **`wp post update <id> -` takes the content from STDIN** through the wp wrapper, so no file
+  on the host is needed.
+- A translation job created with a start time one hour ahead and then run with `action run`
+  cannot be taken by the background runner in between.
+- **Forex list corrections on dev** (ops `wordpress/forex-list-corrections-2026-12/`): post
+  20045 and its 11 translations, ten replaced places each, no translation job;
+  `_kt_source_hash` of 20045 set to the new text's hash. The FAQ JSON-LD inside translated
+  posts is English (the plugin does not translate `<script>` content).
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
