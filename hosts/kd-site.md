@@ -1112,6 +1112,22 @@ nothing changed yet):**
   in `wp_irrp_redirections` plus 16 in `wp_irrp_redirectionmeta`. `_wp_old_slug` redirects
   work but ignore the language and need the same date in the address.
 
+### 2026-12-08 13:09 UTC: deploy guard stop, `terms 497 497 7706 -> 7705` (the auto-draft case, downwards)
+
+Alex's deploy of the lead-form build stopped at the guard: the only database line was the terms
+count, 7706 in the record and 7705 on www now; 0 file conflicts (339 changed files match dev).
+Read-only findings: www has no auto-draft now; every `wp_term_relationships` row of www exists on
+dev; dev has exactly one more, object 20389, an auto-draft of 2026-12-08 09:45:58 with language
+`en` (tt 102), made when the editor's "Add New" was opened on dev. www's posts and metadata had
+equalled dev's and the 7 December baseline at about 11:05 UTC. So the record of the 3 December
+deploy most likely counted an auto-draft on www that WordPress's daily clean-up has since removed
+(the record is root-only, so this is inferred, as on 2026-11-02 and 11-04). Advice given: readme
+steps 3 and 4 (`--refresh-record` dry run, check the only db line is the terms count and no file
+lines, `--refresh-record --run`, then `--run`). Note: dev's auto-draft 20389 travels to www with
+the deploy and is counted in the new record; when WordPress deletes it on www (from 2026-12-15)
+the guard stops again by one. A lasting cure is to leave auto-drafts' rows out of the guard's
+third terms count, in both scripts (their guard block must stay identical).
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
