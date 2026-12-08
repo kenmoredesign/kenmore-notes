@@ -1038,6 +1038,29 @@ Alex's go that day; a sandboxed builder (`agent-run --profile ssh`) did the work
   of dev's one-hour SendPulse token while checking the transient. Read a transient's state with a length or a
   yes/no, never its value.
 
+### 2026-12-08: lead-form build on dev, after Alex cleared dev's cache (still not deployed)
+
+- Alex cleared dev's WP Rocket cache. Plain addresses now serve the new form and WP Rocket's
+  copy of the new script: `/wp-content/cache/min/1/wp-content/themes/sage/resources/assets/actions.js`,
+  5,469 bytes, deferred. The validation script is not copied by WP Rocket (it is already
+  minified): it loads from the theme path, deferred.
+- The orchestrator's browser tests on plain addresses (`KD_PLAIN=1 node qa/test-lead-form.js`
+  in ops `wordpress/lead-form-2026-12/`, capture mode): 55 of 55 passed. dev is ready for
+  Alex's review and his deploy.
+- Decisions by Alex: job applications go to `hr@kenmoredesign.com`; a "something else" lead
+  receives the same SendPulse emails as every lead, so nothing is built there.
+- Part C (19 English pages: 7 job, 11 API, 1 trader post) stays switched off until Alex says
+  yes to the list; the list is written out in marketing `plans/3-demo-calendar.md`.
+- dev has six accounts; for five (ids 1, 2, 3, 4, 6) the public name is the login in another
+  letter-case. Only ids 2, 3, 5 and 6 have published posts. Bylines are plain text (no author
+  archive link); the name is also in `<meta name="author">`, `twitter:data1` and Yoast's
+  Person schema. Alex gives new names in the session; set with
+  `wp dev user update <id> --display_name=…`.
+- The site uses the block editor (no classic-editor plugin among the 24 active plugins), so
+  the editor's Author list depends on the REST users route: the logged-in check of the
+  user-list fix has to be made in the editor (Posts › a post › panel "Post" › "Author"). Still
+  owed by Alex on 2026-12-08.
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
