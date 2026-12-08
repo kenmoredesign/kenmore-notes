@@ -1128,6 +1128,20 @@ the deploy and is counted in the new record; when WordPress deletes it on www (f
 the guard stops again by one. A lasting cure is to leave auto-drafts' rows out of the guard's
 third terms count, in both scripts (their guard block must stay identical).
 
+### 2026-12-08 about 13:15 UTC: lead-form build DEPLOYED to www by Alex, checked from outside
+
+After `--refresh-record` (the auto-draft count, entry above) the deploy ran. On www: the 12
+theme files equal the build (ops `wordpress/lead-form-2026-12/build/`), new form and script on
+plain addresses, user-list addresses 404 with a made-up cookie, no author data in posts, byline
+"Alex S.", job pages and trader post as decided (48 browser checks), Alex's six redirect rules
+301 (the deploy's search-replace rewrote their dev domain). www's lead log is
+`leadlog_kenmore_sage` (columns id, created_at, status, sp_contact_id, sp_error, ip, country,
+user_agent, payload JSON with `form_context`, `buyer_type`, `still_needs`, `_request`).
+Lesson: Alex tested twice with "something else", saw no calendar and thought it was removed.
+After a deploy that changes what a visitor sees after a submit, say in the hand-over exactly
+which choice shows what, and test the main path with him. The calendar embed itself is the ACF
+option `options_success_message`, returned by the handler for a created lead.
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
