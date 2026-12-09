@@ -1189,6 +1189,17 @@ option `options_success_message`, returned by the handler for a created lead.
   `_kt_source_hash` of 20045 set to the new text's hash. The FAQ JSON-LD inside translated
   posts is English (the plugin does not translate `<script>` content).
 
+### 2026-12-09: ops repo committed (decision 9); Kurdish address list
+
+- Alex's yes to decision 9: the ops repo's job folders are committed and pushed (ops `f22feb2`).
+  Images, raw crawls, fetched pages and test output under `wordpress/` are ignored from now on
+  (`.gitignore`, list in ops `wordpress/NOT-IN-GIT.md`); `invoiceninja/wave-migration/` is held
+  back until Alex says yes (client names and amounts).
+- Kurdish on dev (after the language repair): 243 published Kurdish posts and pages (122 pages,
+  121 posts), each with an English partner, each address the English one with `/ku` in front.
+  List: marketing `plans/evidence/ku/ku-address-list.tsv`. English pages without Kurdish:
+  19880, 19017, 19018, 9750.
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
