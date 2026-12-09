@@ -1178,6 +1178,11 @@ option `options_success_message`, returned by the handler for a created lead.
   600 s on non-streaming requests, and passes `response_format` through: `json_schema` with
   `strict` works in principle; `json_object` was refused by the upstream (2026-11-03) because
   the word "json" has to be in an input message, not only in the system prompt.
+- **Codex LB test of 2026-12-09** (run on the LB machine with the WP-Translations key, both
+  2.6 s, HTTP 200, valid JSON): the upstream accepts `response_format` of type `json_schema`
+  with `strict: true`, and `json_object` once the user message contains the lowercase word
+  "json". For the plugin: use the strict schema `{"translations": [string, …]}`. The original
+  Arabic failure was not reproduced; the plugin should keep the raw reply when parsing fails.
 - **WP-CLI saves without `--user=<administrator>` strip inline `<style>` and `<script>` from
   post content** (kses). Any `wp post update` of content on this site needs `--user=`.
 - **`wp post update <id> -` takes the content from STDIN** through the wp wrapper, so no file
@@ -1199,6 +1204,15 @@ option `options_success_message`, returned by the handler for a created lead.
   121 posts), each with an English partner, each address the English one with `/ku` in front.
   List: marketing `plans/evidence/ku/ku-address-list.tsv`. English pages without Kurdish:
   19880, 19017, 19018, 9750.
+
+### 2026-12-09 (later): Kurdish removal and machine-learning job page: go given, in preparation
+
+Alex: "Agreed on kurdish language removal. go ahead." and "delete the machine learning position
+line + page ... On all languages." Search Console's Top linked pages export of that day has no
+`/ku/` address. Job folder ops `wordpress/kurdish-removal-2026-12/` (worker `kuremove`, Opus,
+stage 1 read-only). It is applied on dev only after Alex has deployed what waits there (the
+language repair and the forex list corrections were still not on www at 11:30 UTC). The job
+page 8907 and its eleven translations go to the trash and answer 404, without a redirect.
 
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
