@@ -1156,6 +1156,16 @@ option `options_success_message`, returned by the handler for a created lead.
   case-study translations (posts 20429 to 20457, groups 674 to 676, no Kurdish).
   Failed: `[19017,"ar"]` twice (translation service returned truncated JSON) and
   `[19880,"ja"]` (timeout). Post 13232 (no language) left published; it answers 404.
+- **How kenmore-translate 1.7.38 calls the translation service** (read 2026-12-09): provider
+  option `kt_provider` = `codexlb`, endpoint `https://jenny.tail768f53.ts.net/v1/chat/completions`,
+  model `gpt-6.1-terra`, `stream: false`, no `response_format` for this provider (Codex LB
+  answers 400 to `json_object`). Text runs are batched to about 8,000 characters per request
+  (`translate_batch`), **but a single block is never split**; each request waits 120 s
+  (`deepseek_request`), 1 + `kt_max_retries` (2) attempts. The changelog page 19880 is one
+  `wp:html` block of 26 KB, hence the Japanese and Kurdish timeouts. A reply that is not valid
+  JSON is rejected ("non-JSON / truncated content") and not kept anywhere: the Arabic failure
+  of 19017 cannot be explained from the web server. Prompt for a session on the Codex LB
+  machine: ops `wordpress/language-links-2026-12/CODEX-LB-PROMPT.md`.
 - **WP-CLI saves without `--user=<administrator>` strip inline `<style>` and `<script>` from
   post content** (kses). Any `wp post update` of content on this site needs `--user=`.
 - **`wp post update <id> -` takes the content from STDIN** through the wp wrapper, so no file
