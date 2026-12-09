@@ -1214,6 +1214,28 @@ stage 1 read-only). It is applied on dev only after Alex has deployed what waits
 language repair and the forex list corrections were still not on www at 11:30 UTC). The job
 page 8907 and its eleven translations go to the trash and answer 404, without a redirect.
 
+### 2026-12-09 (afternoon): sessions for Alex; plugin job; how a sandboxed session becomes reachable
+
+- **A session started with `agent-run` is not visible to other sessions' `/list-agents`** unless
+  Claude is started with `--remote-control <name>` (and `--name <name>` for the prompt bar).
+  With it, the session shows as "<name> · Remote Control" on Alex's account, also from other
+  machines. Used for `nick-advisor` (job folder `~/marketing`, brief `NICK-ADVISOR-PROMPT.md`,
+  Fable, edit tools off): Alex's development session on Jenny consults it about extending
+  Nick (Hermes) with email and WhatsApp.
+- `partner-qa` (Alex's Q&A session) got `~/marketing/GBP-CONTEXT.md` for the Google Business
+  Profile work: the site's Organization markup gives two addresses (Gzira, Malta; 276 Fifth
+  Avenue, New York), phone +1 617 381 4865, WhatsApp +1 617 858 0644. Nobody on this side has
+  seen the listing.
+- **Plugin job** ops `wordpress/kenmore-translate-1.7.39/` (Alex's go 2026-12-09): 300 s wait and
+  no repeat after a timeout, strict `json_schema` for codex-lb, a log of unreadable replies,
+  guards for editor saves, "Duplicate This", slug at creation and one writer per post. Stage 1
+  read-only (worker `ktplugin`, Opus). The plugin is one file, the same on dev and www
+  (md5 `79c1324b…`, version 1.7.38, delivered by ops `wordpress/kenmore-translate-codexlb/`).
+- **Kurdish removal, stage 1 done** (ops `wordpress/kurdish-removal-2026-12/reports/stage-1.md`):
+  Polylang deletes a language without deleting its posts, so posts go first; free Polylang has
+  no WP-CLI command, but deleting posts, categories, the two language terms and the option
+  entries by `wp` does the same; kenmore-translate's language list is Polylang's list.
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
