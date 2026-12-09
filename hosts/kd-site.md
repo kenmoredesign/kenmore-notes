@@ -1236,6 +1236,14 @@ page 8907 and its eleven translations go to the trash and answer 404, without a 
   no WP-CLI command, but deleting posts, categories, the two language terms and the option
   entries by `wp` does the same; kenmore-translate's language list is Polylang's list.
 
+### 2026-12-09 about 12:40 UTC: language repair and forex list corrections DEPLOYED, www checked
+
+Alex deployed. www: footer language links from Polylang (22 of 22 browser checks on plain
+addresses), 33 renamed translations with their old addresses redirecting, six strays as
+drafts with redirects, 29 new case-study translations, the forex list corrected in 12
+languages; lead-form pages unchanged (48 of 48). Kurdish and job-page removal started on dev
+the same hour (ops `wordpress/kurdish-removal-2026-12/`, worker `kuremove2`).
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
