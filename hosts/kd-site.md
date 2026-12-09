@@ -1166,6 +1166,18 @@ option `options_success_message`, returned by the handler for a created lead.
   JSON is rejected ("non-JSON / truncated content") and not kept anywhere: the Arabic failure
   of 19017 cannot be explained from the web server. Prompt for a session on the Codex LB
   machine: ops `wordpress/language-links-2026-12/CODEX-LB-PROMPT.md`.
+- **Codex LB's side of those two failures** (report of a session on the LB machine, pasted by
+  Alex on 2026-12-09; codex-lb 1.24.0, request metadata in its `request_logs`, no response
+  bodies kept): the plugin's requests arrive under the API key name "WP-Translations".
+  `gpt-6.1-terra` gives about 55 output tokens a second for this client, with almost no
+  reasoning tokens (model default effort: low). The changelog request (3,960 input tokens)
+  yields about 7,000 Japanese output tokens = 125 to 127 s, so it finishes 5 to 7 s after the
+  plugin's 120 s wait; every retry still costs about 7,000 output tokens of quota. The six
+  Arabic replies for page 19017 were HTTP 200, complete and of normal length (about 2,000
+  tokens): not cut off, so most likely malformed JSON. The LB applies no output cap, waits
+  600 s on non-streaming requests, and passes `response_format` through: `json_schema` with
+  `strict` works in principle; `json_object` was refused by the upstream (2026-11-03) because
+  the word "json" has to be in an input message, not only in the system prompt.
 - **WP-CLI saves without `--user=<administrator>` strip inline `<style>` and `<script>` from
   post content** (kses). Any `wp post update` of content on this site needs `--user=`.
 - **`wp post update <id> -` takes the content from STDIN** through the wp wrapper, so no file
