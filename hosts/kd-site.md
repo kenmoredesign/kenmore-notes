@@ -1244,6 +1244,45 @@ drafts with redirects, 29 new case-study translations, the forex list corrected 
 languages; lead-form pages unchanged (48 of 48). Kurdish and job-page removal started on dev
 the same hour (ops `wordpress/kurdish-removal-2026-12/`, worker `kuremove2`).
 
+### 2026-12-09 evening: Kurdish gone, machine-learning job gone, kenmore-translate 1.7.39: DEPLOYED, www checked
+
+Alex's second deploy of the day (he reported it about 23:00 UTC). On dev since the afternoon, on
+www since this deploy:
+
+- **Languages: eleven** (en fr es ru tr zh ko ja he ar fa). The 244 Kurdish posts and pages, nine
+  categories and both language terms are deleted; `options_footer` has no Kurdish link. Backup
+  of everything deleted: ops `wordpress/kurdish-removal-2026-12/backup/ku-20261209T132516Z/`
+  (decoded JSON in git, the hex `raw/` only on the Ops box), undo `revert-dev.sh`.
+- **`/ku/…` redirects** are theme code, not plugin rules: `sage/app/ku-redirect.php` (md5
+  `c8f77fcb…`, loaded from `resources/functions.php`), at `init` priority −10000, 301 to the
+  English address with the query string kept, header `X-Redirect-By: kd-ku-redirect`. Table:
+  ops `…/build/ku-redirects.tsv`, 585 rows. Check: `tools/check-redirects.sh [table] [host]`.
+- **Machine-learning job:** page 8907 and its translations are in the trash and answer 404, no
+  redirect (Alex's decision); the hiring pages list five jobs in every language.
+- **kenmore-translate 1.7.39** (md5 `13633412…`; source and tests in ops
+  `wordpress/kenmore-translate-1.7.39/`): waits 300 s (`kt_request_timeout`) and does not repeat
+  after a timeout; sends codex-lb a strict `json_schema` (falls back once, `kt_schema_fallback`);
+  logs unreadable replies (`kt_bad_replies`); one writer per post and per translation group
+  through MySQL named locks; guards against a stale editor save and against "Duplicate This"
+  copying the translation tie; the slug is right at creation. With it the two translations
+  that had failed were made: `/ar/case-studies/ctrader-prop-firm-launch/` (20482) and
+  `/ja/changelog/` (20483).
+- **Checked on www from outside after the deploy:** code fingerprint of themes, plugins and
+  mu-plugins equal to dev; 2,707 published posts on both; all 585 redirect rows pass; sitemap
+  2,606 addresses, none with `/ku/` or the job page; job pages, API pages and trader post 51 of
+  51; footer links 22 of 22 (`qa/test-switcher.js` with `KD_PACE_MS=350`); hiring page and
+  footer seen at 1440 and 390 (`/srv/incoming/kenmoredesign/review/deploy-2026-12-09b/`).
+- **Not tested by anyone yet:** the editor guard in a real wp-admin screen (no session can log
+  in). Two throw-away drafts for that test, 20485 (en) and 20486 (fr), "KT 1.7.39 guard test …
+  (delete me)", travelled to www with the deploy as drafts. Never delete them on www (the
+  deploy guard counts posts); delete on dev, the next deploy removes them.
+- **Lesson: one crawl of www at a time.** nginx limits each visitor address to 5 requests a
+  second (`limit_req zone=one`, burst 20 on PHP; real addresses through
+  `conf.d/cloudflare.conf`). Three of my tests at once got 429 answers, and the footer-link
+  test alone did too once WP Rocket's cache was warm (pages answer faster than 5 a second);
+  it now takes `KD_PACE_MS`. The access log showed 32 refusals, all for the Ops box's address,
+  none for a visitor. `tools/check-redirects.sh` (about 2 requests a second) stays under it.
+
 ### 2026-12-07: Cloudflare firewall rule for the user list, tested from outside
 
 - Alex added a WAF custom rule on kenmoredesign.com: `http.request.uri.path contains "/wp-json/wp/v2/users" and not
