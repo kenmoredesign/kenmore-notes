@@ -169,3 +169,9 @@ put the prompt before the `-i` options or end the option list with `--`. Until t
   --profile seo` sandbox. From the orchestrator's own shell the plugin's scripts (`google_auth.py` and the rest)
   are in `~/.claude/plugins/marketplaces/agricidaniel-claude-seo/scripts`; run them with
   `~/.local/share/claude-seo/.venv/bin/python`. `~/marketing/tools/gsc_ku.py` tries both paths.
+
+- **2026-12-10: Word files on Ops.** No LibreOffice, Word, pandoc, `zip`/`unzip`, `pdftoppm` or `python-docx`
+  here, so a .docx cannot be rendered to look at. It can be read and edited: unpack and pack with Python's
+  `zipfile`, edit `word/document.xml`. The docx skill's checker (`scripts/office/validate.py`, with `--original`
+  and `--author` for tracked changes) and its `comment.py` need `defusedxml` and `lxml`; a scratch venv with
+  those two is enough. Say in the report that the file was checked but not opened in Word.
