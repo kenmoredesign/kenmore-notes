@@ -127,6 +127,17 @@ Before the profile existed (the first hours of the 2026-11-26 audit) the workaro
 Google and PostHog data into the job folder, plugin loaded from a copy with `--plugin-dir <job>/tools/claude-seo`,
 Playwright and Chromium copied into the job folder with `PLAYWRIGHT_BROWSERS_PATH`. Not needed any more.
 
+### A sandboxed session that sits idle for hours can lose its login (seen 2026-12-10)
+A design session started at 18:14 UTC, finished its turn at 19:58 and waited. At 22:58 an `hc send` to it was answered
+with "Login expired · Please run /login" (Herdr reported "blocked (auth)"). Ops's own `~/.claude/.credentials.json`
+had been rewritten at 21:45, and a new `agent-run` at 22:59 was logged in at once. Likely cause, not proven: the sandbox
+binds that one file, and when the login is renewed outside by replacing the file, the sandbox keeps the old one.
+What to do: do not ask Alex to log in inside the sandbox. `hc kill` and `hc rm` the terminal and start a new
+`agent-run` on the same job folder with a prompt that says which files to read first. So every sandboxed session
+must leave its state on disk (a READY or STATUS file, its decisions, its code) before it stops and waits; resuming the old
+transcript is not practical (new run folder each time, and a long session's transcript is tens of MB). A fix in
+`tools/agent-sandbox` (bind the file in a way that follows a replaced file) is Alex's to decide; not done.
+
 ### imagegen: `--ref` is broken (seen 2026-11-26)
 `imagegen generate "<prompt>" --ref <file> …` fails at once (`codex_rc` 1, no file): the run log shows
 `codex exec … -i <ref> -i <ref> '$imagegen …'` followed by "Reading prompt from stdin... No prompt provided via stdin."
