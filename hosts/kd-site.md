@@ -1276,6 +1276,12 @@ www since this deploy:
   in). Two throw-away drafts for that test, 20485 (en) and 20486 (fr), "KT 1.7.39 guard test …
   (delete me)", travelled to www with the deploy as drafts. Never delete them on www (the
   deploy guard counts posts); delete on dev, the next deploy removes them.
+- **2026-12-10:** Alex closed the editor test ("consider it done"); dev showed no save of draft
+  20485, so the editor guard was never run in a real screen. Both drafts deleted on dev; www
+  keeps them until the next deploy. Baseline of `check-language-links.sh site` that day, all
+  known: 13232 without language; 10904, 11218, 11247, 18699, 18964 and test draft 20486 in no
+  group; group 159 names trashed posts (the machine-learning job pages, on purpose); category
+  371 without language. The weekly marketing run repeats the check (`WEEKLY-PROMPT.md` 4b).
 - **Lesson: one crawl of www at a time.** nginx limits each visitor address to 5 requests a
   second (`limit_req zone=one`, burst 20 on PHP; real addresses through
   `conf.d/cloudflare.conf`). Three of my tests at once got 429 answers, and the footer-link
