@@ -1376,3 +1376,14 @@ www since this deploy:
   Demo data: trading account 620344 of the showcase forex trader is a cent account, so the mobile app's dashboard
   shows its balance in cents ("2,508,453¢") and the back office in dollars ("$25,084.53"); the app's Trading
   History account list shows dollars.
+  Group names in the demo back office (read 2026-12-11, Groups & Accounts): none reads as forex. Trading
+  account types of all three brands sit on MT4 groups `demoPPROP-USD` and `demoSPROP2-USD` or on a
+  Match-Trader type without a group; in the client card 620344 shows an empty group badge. For the home page
+  picture the card was captured with three labels written in the browser only (Alex allowed it):
+  `tools/retake02.py retake`, labels in `tools/retake02-labels.json`. If Alex sets real groups, empty that
+  file and run it again.
+- **www home page type, measured 2026-12-11 (Chromium, 1440):** Roboto (`roboto-v51-*.woff2`, weights 400, 500,
+  700, 900), letter spacing normal; H1 65 px / 900 / line 1.167; band titles (`.pc-title`) up to 72 px / 900;
+  section titles (`.sc-title`) 36 px / 700; card titles 32 px / 700; body 20 px / 32 px and 18 px / 30 px;
+  buttons 18 px / 700 uppercase; headings in Title Case. A page that tightens letter spacing or goes above
+  this scale reads to Alex as "fonts very different from Kenmore sites".
