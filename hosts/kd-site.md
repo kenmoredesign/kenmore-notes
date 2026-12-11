@@ -1368,3 +1368,11 @@ www since this deploy:
 - **Marketing repo layout since 2026-12-06:** `ROADMAP.md` and `ROADMAP.html` are built from `roadmap.json` by
   `tools/build_roadmap.py` (edit the JSON only; a done task gets `"done": "<date>"`); detailed plans in `plans/`;
   `OPEN-ITEMS.md` is the only place for open questions.
+- **Capturing the www home page for reference (2026-12-11):** a full-page screenshot taken without scrolling
+  misses what loads late: the section grounds (`picture.section-bg` with `data-lazy-src`), the wow.js entrances
+  and the counters (`.stats-section`, odometer, starts when in view; hidden below 600 px). Walk the page first.
+  Ops `wordpress/home-redesign-2026-12/tools/capture-current.py` does it (GET only, hides the cookie bar `.kdc`
+  and the chat bubble `.kdc-chat` in its own browser, saves each section and frames of the two moving sections).
+  Demo data: trading account 620344 of the showcase forex trader is a cent account, so the mobile app's dashboard
+  shows its balance in cents ("2,508,453¢") and the back office in dollars ("$25,084.53"); the app's Trading
+  History account list shows dollars.
