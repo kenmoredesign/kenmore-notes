@@ -129,6 +129,14 @@ Before the profile existed (the first hours of the 2026-11-26 audit) the workaro
 Google and PostHog data into the job folder, plugin loaded from a copy with `--plugin-dir <job>/tools/claude-seo`,
 Playwright and Chromium copied into the job folder with `PLAYWRIGHT_BROWSERS_PATH`. Not needed any more.
 
+### agent-run terminals show keep on again later (seen 2026-12-11, twice)
+`agent-run` waits for the Herdr app to switch keep on, switches it off and checks it (lines 48 to 58). Both design
+terminals of 2026-12-11 (t40 after 40 minutes, t41 after 23 minutes) showed `"keep": true` in the output of `hc kill`.
+So something switches keep on again after the check. No harm seen: each terminal was killed and removed with `hc rm`
+straight away and no shell came back. Not looked into further and not changed: the tool's header says a kept terminal
+would come back as an unsandboxed shell, so this is Alex's to decide. Until then: always `hc kill` then `hc rm` a
+finished agent terminal at once, and never leave one that has exited on its own.
+
 ### A sandboxed session that sits idle for hours can lose its login (seen 2026-12-10)
 A design session started at 18:14 UTC, finished its turn at 19:58 and waited. At 22:58 an `hc send` to it was answered
 with "Login expired · Please run /login" (Herdr reported "blocked (auth)"). Ops's own `~/.claude/.credentials.json`
