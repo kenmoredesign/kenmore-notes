@@ -136,6 +136,8 @@ So something switches keep on again after the check. No harm seen: each terminal
 straight away and no shell came back. Not looked into further and not changed: the tool's header says a kept terminal
 would come back as an unsandboxed shell, so this is Alex's to decide. Until then: always `hc kill` then `hc rm` a
 finished agent terminal at once, and never leave one that has exited on its own.
+The third design terminal of that day (t42, started 22:42, killed after 11 minutes) showed `"keep": false` at `hc kill`,
+so it does not happen every time; the two that showed it had run 23 and 40 minutes.
 
 ### A sandboxed session that sits idle for hours can lose its login (seen 2026-12-10)
 A design session started at 18:14 UTC, finished its turn at 19:58 and waited. At 22:58 an `hc send` to it was answered
