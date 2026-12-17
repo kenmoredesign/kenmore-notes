@@ -242,3 +242,9 @@ claude user was refreshed by him that day at 15:48).
   60 minutes a run, stops after 36 hours. End-to-end test on a throwaway folder: 13 s.
 - Open: if Codex ever has to renew its login from inside the sandbox and cannot save it over the bound `auth.json`,
   log in again on the host.
+- **Codex relay v2 (2026-12-17, 16:20):** Alex: "but he cant control it… he could not even tell me what models he has
+  access to." A request may now carry `prompt`, `model`, `effort` (low to max) and `continue` (`codex exec resume
+  --last`; the sandbox run name is fixed, `codex-take-home-design`, so Codex's conversations persist); `<name>.stop`
+  stops a run; `out/MODELS.txt` lists the login's models (default from the host's `config.toml`: `gpt-6.3-astra`,
+  effort high); each result holds the model Codex printed. 12 runs. A continued run without `model` falls back to the
+  default model. Do not `pkill -f` a pattern that is also in your own command line: it kills the calling shell.
