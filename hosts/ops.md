@@ -198,3 +198,11 @@ put the prompt before the `-i` options or end the option list with `--`. Until t
   `zipfile`, edit `word/document.xml`. The docx skill's checker (`scripts/office/validate.py`, with `--original`
   and `--author` for tracked changes) and its `comment.py` need `defusedxml` and `lxml`; a scratch venv with
   those two is enough. Say in the report that the file was checked but not opened in Word.
+
+## Remote Control on a sandboxed agent (2026-12-17)
+
+`agent-run --profile seo --job <dir> --name <n> -- claude --remote-control "<name>" --model claude-opus-5-5 --permission-mode auto "<task>"`
+starts a sandboxed session that Alex can reach from claude.ai/code or his phone: the terminal prints
+"/remote-control is active" and the session link. First used for the home page design session (t44, `home-design`),
+which works with Alex directly and hands back through `HANDBACK.md` in its job folder. Such a terminal stays open
+until Alex says the session has handed back. Keep finding, continued: t43 (2026-12-11) showed `"keep": false` at `hc kill`.
