@@ -222,3 +222,23 @@ Checked for the home page design session (t44, `agent-run --profile seo`):
   claude user holds a login refreshed on 2026-12-17 15:48 (not by this session). Running Codex as a second designer
   needs either a new sandbox profile that binds that login (Alex's decision) or Alex starting it in his own terminal.
 - **Herdr (`hc`): no, on purpose.**
+
+## agent-sandbox profile `codex` and the Codex relay (2026-12-17)
+
+Alex agreed that the home page designer may use Codex ("we can give it to home page designer"; the Codex login of the
+claude user was refreshed by him that day at 15:48).
+- **`tools/agent-sandbox --profile codex`** (ops `tools/agent-sandbox`): `~/.codex` inside is a per-run Codex home
+  (`<run>/codex`) with a copy of the host's `config.toml`, the host's `auth.json` bound read-write and
+  `~/.codex/packages` read-only; `~/.local/bin/codex` links to the host's current Codex (0.178.0). `~/.claude` and
+  `~/.claude.json` are masked, so Codex cannot read Claude's login. The host's Codex history, sessions and app-server
+  sockets are not inside. Codex runs there only with `codex exec --skip-git-repo-check
+  --dangerously-bypass-approvals-and-sandbox "<task>"`. Tested: login works, shell tool works, writes land in the job
+  folder, `/srv` and the rest of home are absent.
+- **Editing `tools/agent-sandbox` while sandboxes run:** bash reads a script as it goes, and three sandboxes were running
+  from that file. Change a copy and `mv` it over the original; never edit it in place.
+- **Codex relay:** `~/ops/wordpress/home-redesign-relay/codex-relay.py`, a background task of the orchestrator. A file
+  `<job>/requests/codex/<name>.json` starts Codex in the codex profile on `<job>/codex-take` with the fixed prompt
+  "Read TASK.md in this folder and do what it says."; log and result go to `requests/codex/out/`. 4 runs per life,
+  60 minutes a run, stops after 36 hours. End-to-end test on a throwaway folder: 13 s.
+- Open: if Codex ever has to renew its login from inside the sandbox and cannot save it over the bound `auth.json`,
+  log in again on the host.
