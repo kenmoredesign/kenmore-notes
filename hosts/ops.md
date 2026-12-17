@@ -206,3 +206,19 @@ starts a sandboxed session that Alex can reach from claude.ai/code or his phone:
 "/remote-control is active" and the session link. First used for the home page design session (t44, `home-design`),
 which works with Alex directly and hands back through `HANDBACK.md` in its job folder. Such a terminal stays open
 until Alex says the session has handed back. Keep finding, continued: t43 (2026-12-11) showed `"keep": false` at `hc kill`.
+
+## What a sandboxed design session can reach, and the imagegen relay (2026-12-17)
+
+Checked for the home page design session (t44, `agent-run --profile seo`):
+- **Perplexity: yes, directly.** The `seo` profile mounts `~/.config/claude-seo` (with `marketing.env`), and the proxy on
+  jenny answers from inside the sandbox. The session needs the client in its job folder: copies of `pplx.py` and
+  `mkt_secrets.py` are in `home-redesign-2026-12/tools/pplx/` (`--list-models` gave 24 models from Ops on 2026-12-17).
+- **imagegen: no.** The shim needs sudo and `/srv/imagegen`; neither exists in the sandbox. Way round without touching the
+  sandbox: `~/ops/wordpress/home-redesign-relay/imagegen-relay.py`, run by the orchestrator as a background task. It
+  serves `<job>/requests/images/<name>.json` (prompt, size, quality low|medium, transparent) one at a time and writes
+  `<name>.png` and `<name>.result.json` to `requests/images/out/`; 10 renders per run, links not followed, stops after
+  36 hours. The script sits outside the job folder so the sandboxed session cannot change it. Test render: 33 s.
+- **Codex: no.** `/usr/local/bin/codex` is visible but there is no login inside (`$HOME` is a tmpfs). `~/.codex` of the
+  claude user holds a login refreshed on 2026-12-17 15:48 (not by this session). Running Codex as a second designer
+  needs either a new sandbox profile that binds that login (Alex's decision) or Alex starting it in his own terminal.
+- **Herdr (`hc`): no, on purpose.**
