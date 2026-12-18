@@ -248,3 +248,16 @@ claude user was refreshed by him that day at 15:48).
   stops a run; `out/MODELS.txt` lists the login's models (default from the host's `config.toml`: `gpt-6.3-astra`,
   effort high); each result holds the model Codex printed. 12 runs. A continued run without `model` falls back to the
   default model. Do not `pkill -f` a pattern that is also in your own command line: it kills the calling shell.
+
+## Stale Claude login in running sandboxes: cause confirmed (2026-12-18)
+
+At 14:59 the home page design session (t44) stopped with "Login expired · Please run /login" in the middle of Alex's
+work. Measured with `stat` only (no content read): the host's `~/.claude/.credentials.json` was inode 130281, written
+14:55:23; the same path seen from inside the sandbox (`/proc/<claude pid>/root/…`) was inode 130290, written 14:59:08.
+The two other sandboxed Claude sessions (nick-advisor, partner-qa) also held older inodes. So: Claude on the host
+replaces the file (new inode) when it renews the login; `agent-sandbox` binds the file itself, so a running sandbox keeps
+the old inode with the old renewal token, which the host's renewal has made invalid; the sandbox's next renewal fails.
+- Way out for a running session: `/login` inside it (Alex's browser step). That login is then the session's own.
+- Do NOT copy the host's file into the sandbox's stale inode: both sides would hold the same renewal token in two
+  files, and whichever renews second loses its login; that could log out the host's sessions.
+- The durable fix in `tools/agent-sandbox` is still Alex's to decide. The `codex` profile binds `auth.json` the same way.
