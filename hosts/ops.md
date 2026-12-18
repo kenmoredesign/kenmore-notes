@@ -261,3 +261,23 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - Do NOT copy the host's file into the sandbox's stale inode: both sides would hold the same renewal token in two
   files, and whichever renews second loses its login; that could log out the host's sessions.
 - The durable fix in `tools/agent-sandbox` is still Alex's to decide. The `codex` profile binds `auth.json` the same way.
+
+## Second direct design session: Menu Design; relays serve any job folder (2026-12-18)
+
+- The home page design session (t44) handed back on 2026-12-18 after Alex approved final candidate B; its
+  terminal is closed. Result and report: ops `wordpress/home-redesign-2026-12/` (`HANDBACK.md`, `out/`), Alex's
+  copy in `/srv/incoming/kenmoredesign/review/home-redesign/approved-2026-12-18/`.
+- Menu Design: `agent-run --profile seo --job ~/ops/wordpress/menu-design-2026-12 --name menu-design -- claude
+  --remote-control "Menu Design" --model claude-opus-5-5 --permission-mode auto "<start message>"` (t46). Brief
+  `WITH-ALEX.md`, reach `TOOLS.md`, today's menus in `current/` (captured with `tools/capture-menus.py`).
+- Both relays in ops `wordpress/home-redesign-relay/` now take the job folder from the environment:
+  `IMAGE_RELAY_JOB=<job> IMAGE_RELAY_TAG=<prefix> python3 -I imagegen-relay.py` and
+  `CODEX_RELAY_JOB=<job> CODEX_RELAY_RUN=<sandbox run name> python3 -I codex-relay.py`. Without them they serve
+  the home page job as before. Only one image relay may run at a time (two `imagegen` runs side by side have
+  swapped their pictures). Each still stops by itself after 36 hours and dies with the session that started it.
+- The `frontend-design` skill is not installed for sandboxed sessions: it has to be in the job folder
+  (`<job>/.claude/skills/frontend-design/`, copy from the home page job). The Menu Design session answered
+  "Unknown skill" until the folder was copied in; the running session then loaded it without a restart.
+- Playwright from the claude-seo venv, run outside the sandbox, needs
+  `PLAYWRIGHT_BROWSERS_PATH=~/.local/share/claude-seo/ms-playwright`; `~/.cache/ms-playwright` holds an older
+  Chromium that this Playwright version refuses.

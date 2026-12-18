@@ -1387,3 +1387,25 @@ www since this deploy:
   section titles (`.sc-title`) 36 px / 700; card titles 32 px / 700; body 20 px / 32 px and 18 px / 30 px;
   buttons 18 px / 700 uppercase; headings in Title Case. A page that tightens letter spacing or goes above
   this scale reads to Alex as "fonts very different from Kenmore sites".
+
+### 2026-12-18: www /prop-firm-solutions/: top menu panels cut off by WP Rocket's lazy-render mark (not fixed)
+
+- Found while capturing the menus for the Menu Design job (read-only). On `https://www.kenmoredesign.com/prop-firm-solutions/`
+  the served HTML has `<header data-wpr-lazyrender="1" class="header …">`; WP Rocket's inline rule
+  `[data-wpr-lazyrender]{content-visibility:auto}` then clips the Max Mega Menu panels at the header's lower
+  edge (Chromium 1440: each open panel shows about 50 px). Setting `content-visibility:visible` on the header in
+  the test browser shows the panels whole. The phone menu (`.mobile-top-nav-wrapper`, also marked) opened normally.
+- The same day the header carried no such mark on `/`, `/forex-solutions/`, `/prop-firm-solutions/prop-firm-crm/`,
+  `/forex-solutions/forex-crm/`, `/contact-us/`, `/blog/`, `/forex-solutions/traders-room/`,
+  `/prop-firm-solutions/prop-firm-dashboard/`, `/fr/prop-firm-solutions/`, nor on dev's `/prop-firm-solutions/`.
+  Other pages were not checked.
+- www has WP Rocket 3.24.3 (file header; this file's plugin list above is older). Its code has the admin-bar actions
+  "Clear Priority Elements" and "Clear Priority Elements of this URL" and the filter `rocket_lrc_exclusions`
+  (grep in `inc/`). Proposed to Alex: clear the priority elements of that URL on www (not tested), and as a
+  lasting guard exclude the header through the filter in the theme (dev change + deploy, not started).
+- Evidence: ops `wordpress/menu-design-2026-12/current/prop-firm-solutions.html` and
+  `current/live/panel-prop-1440-as-served-cut-off.png` (pictures are not in git).
+- Menus as read on 2026-12-18 (WP-CLI on www): Main Menu 2 (4 items), Navigation 4 (12), Prop Firm Navigation 71
+  (11), Partners Navigation 72 (6), API Navigation 73 (9); footer widget area `sidebar-footer` = `nav_menu-2`
+  Overview (menu 5), `nav_menu-5` Forex Solutions (7), `nav_menu-3` Prop Firm Solutions (74), `nav_menu-4` More (3),
+  8 items each. Full list: ops `wordpress/menu-design-2026-12/current/menus/ALL-ITEMS.md`.
