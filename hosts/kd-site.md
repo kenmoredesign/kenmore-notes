@@ -1409,3 +1409,10 @@ www since this deploy:
   (11), Partners Navigation 72 (6), API Navigation 73 (9); footer widget area `sidebar-footer` = `nav_menu-2`
   Overview (menu 5), `nav_menu-5` Forex Solutions (7), `nav_menu-3` Prop Firm Solutions (74), `nav_menu-4` More (3),
   8 items each. Full list: ops `wordpress/menu-design-2026-12/current/menus/ALL-ITEMS.md`.
+- **Cleared 2026-12-18 about 16:56:** Alex ran "Clear Priority Elements of this URL" on www. Right after, the page
+  (regenerated 16:56:12) had no `data-wpr-lazyrender` at all, elements carry `data-rocket-location-hash` and the
+  beacon script `wpr-beacon.min.js` is back in the page: WP Rocket measures the page again in a visitor's browser
+  and then marks the lower sections anew. Header `content-visibility: visible`, panel whole at 1440. Which elements
+  get marked depends on that browser's report, so the header can be marked again; re-check after the marks return.
+  Alex wants no lasting guard now (menu and home page are replaced soon). The test browser blocks non-GET
+  requests, so it reports nothing to the beacon.
