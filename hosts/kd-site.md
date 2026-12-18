@@ -1416,3 +1416,26 @@ www since this deploy:
   get marked depends on that browser's report, so the header can be marked again; re-check after the marks return.
   Alex wants no lasting guard now (menu and home page are replaced soon). The test browser blocks non-GET
   requests, so it reports nothing to the beacon.
+- **Re-check 2026-12-18 20:00 UTC.** Fetches every 10 min for 3 h: served copy still `cached@` 16:56:12, no marks.
+  WP Rocket keeps the measurement in `wp_wpr_lazy_render_content` (columns used: `id`, `url` without trailing
+  slash, `is_mobile`, `status`, `below_the_fold` = JSON list of `data-rocket-location-hash` values, `modified`,
+  `last_accessed`; readable with `wp site db query`, SELECT on stdin). Rows 17 (desktop) and 29 (mobile) for
+  `/prop-firm-solutions`, written 16:56:14 and 16:56:44: eight lower `<section>`s and `<footer>`, not the header.
+  A stored row is applied only when the cached copy is next rebuilt (the served copy still had the beacon and no
+  marks three hours after the row was written).
+- The whole table was emptied at about 16:54 that day (854 rows at 19:58, oldest 16:54:08, ids restarted) and is
+  being refilled at about 5 rows a minute; who or what reports them is not known. The header's hash is the same
+  on every page (`f747693323f9a2dcffc744a401cc5b8f`). Four desktop rows of 843 had it in `below_the_fold`:
+  `/tr/2022/03/03/the-making-of-kenmore-design`, `/tr/about-us`, `/ru/2022/04/20/forex-crm-provider-service-profile`,
+  `/fr/2026/03/19/the-prop-firm-chargeback-problem-how-operators-protect-their-revenue`. Their served copies were
+  unmarked at 20:00 (built before the rows); the mark comes with the next rebuild of each copy. Query to repeat:
+  `SELECT url,is_mobile,modified FROM wp_wpr_lazy_render_content WHERE below_the_fold LIKE '%f747693323f9a2dcffc744a401cc5b8f%'`.
+- **Cause, from the plugin's code** (`assets/js/wpr-beacon.js`): `_getElementDistance` (lines 316-319) =
+  `max(0, rect.top + scrollTop - screen height)`; an element is pushed when its parent's distance is under
+  `lrc_threshold` and its own is at or over it (line 384); threshold 1800, filter `rocket_lrc_threshold`
+  (`inc/Engine/Optimization/LazyRenderContent/Frontend/Controller.php:200`). `.header` and
+  `.mobile-top-nav-wrapper` are `position:fixed` in the theme, so `rect.top` stays near 0 and the distance equals
+  the scroll position minus one screen. The beacon bails out when the page is already scrolled at init (line 1448)
+  but then awaits other work before measuring, so a scroll in between can put the header over the threshold
+  (reading of the code, not reproduced). Any fixed header needs `rocket_lrc_exclusions`; planned with the menu
+  build (marketing `plans/home-redesign.md`, "Menu design"), not started.
