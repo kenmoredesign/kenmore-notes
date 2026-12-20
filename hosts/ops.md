@@ -275,6 +275,10 @@ the old inode with the old renewal token, which the host's renewal has made inva
   `CODEX_RELAY_JOB=<job> CODEX_RELAY_RUN=<sandbox run name> python3 -I codex-relay.py`. Without them they serve
   the home page job as before. Only one image relay may run at a time (two `imagegen` runs side by side have
   swapped their pictures). Each still stops by itself after 36 hours and dies with the session that started it.
+  2026-12-20 04:22 UTC: both stopped at their 36 hours with the Menu Design session still open (0 renders, 2 Codex
+  runs used). Started again with the new `IMAGE_RELAY_USED=0` and `CODEX_RELAY_USED=2`: each relay now takes the
+  count an earlier life used from the environment (0 to its limit, otherwise it refuses to start), so 10 renders
+  and 12 runs are the limit for the job as a whole. Counts come from the result files in `requests/*/out/`.
 - The `frontend-design` skill is not installed for sandboxed sessions: it has to be in the job folder
   (`<job>/.claude/skills/frontend-design/`, copy from the home page job). The Menu Design session answered
   "Unknown skill" until the folder was copied in; the running session then loaded it without a restart.
