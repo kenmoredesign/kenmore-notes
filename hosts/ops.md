@@ -273,7 +273,7 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - Both relays in ops `wordpress/home-redesign-relay/` now take the job folder from the environment:
   `IMAGE_RELAY_JOB=<job> IMAGE_RELAY_TAG=<prefix> python3 -I imagegen-relay.py` and
   `CODEX_RELAY_JOB=<job> CODEX_RELAY_RUN=<sandbox run name> python3 -I codex-relay.py`. Without them they serve
-  the home page job as before. Only one image relay may run at a time (two `imagegen` runs side by side have
+  the home page job as before. Until 2026-12-20 only one image relay could run at a time; since then a shared lock, see the next section (two `imagegen` runs side by side have
   swapped their pictures). Each still stops by itself after 36 hours and dies with the session that started it.
   2026-12-20 04:22 UTC: both stopped at their 36 hours with the Menu Design session still open (0 renders, 2 Codex
   runs used). Started again with the new `IMAGE_RELAY_USED=0` and `CODEX_RELAY_USED=2`: each relay now takes the
@@ -285,3 +285,31 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - Playwright from the claude-seo venv, run outside the sandbox, needs
   `PLAYWRIGHT_BROWSERS_PATH=~/.local/share/claude-seo/ms-playwright`; `~/.cache/ms-playwright` holds an older
   Chromium that this Playwright version refuses.
+
+## A closed sandboxed session brought back with its conversation; image relays share a lock (2026-12-20)
+
+- Alex found the home page design session offline (its terminal t44 was closed by the orchestrator at the
+  hand-back, 2026-12-18) and asked to bring it back. Done the same day: terminal `home-design` (t47), run state
+  `~/.local/state/agent-sandbox/20261220-120420-home-design-3117365/`.
+- A run's Claude home is `<run state>/claude`. The conversation is `projects/<job path, / as ->/<session id>.jsonl`,
+  with a folder of the same name beside it (subagents) and `file-history/<session id>`. Run state is pruned after
+  14 days, so this works only within that time.
+- `agent-run` always makes a new run, so the old conversation has to be put into the new run's Claude home after
+  the sandbox has started and before Claude does. Way that worked: `agent-run --profile seo --job <job> --name
+  <n> -- bash <job>/tools/resume-session.sh`; the script waits up to 3 minutes for the `.jsonl` in its own
+  `~/.claude/projects/...`, then `exec claude --resume <id> --remote-control "<name>" --model claude-opus-5-5
+  --permission-mode auto "<message>"`. From outside: `mkdir -p -m 700` the project folder in the new run, copy
+  the session's folder and `file-history/<id>`, copy the `.jsonl` to a `.tmp` name and `mv` it (the script must
+  never see half a file), `cmp` old and new. Pattern: ops `wordpress/home-redesign-2026-12/tools/resume-session.sh`
+  and `resume-message.txt` (what changed since the hand-back, load the design skill, greet, change nothing yet).
+- Result: the session answered in 27 s with its context (it listed its three open hand-back points), loaded
+  `frontend-design`, and attached to the same Remote Control session as before (same bridge id in the record),
+  so Alex's old link serves again. The new sandbox holds the host's current login file; the stale-login fault can
+  still hit it later.
+- Image relay: every render now runs under one shared lock, `~/.local/state/imagegen-relay.lock` (flock, held
+  until the picture is copied), so several image relays may run and their renders never overlap. Tested with a
+  stand-in for `imagegen`: two relays served two requests at the same moment, the second started 9 ms after the
+  first ended, each got its own file.
+- Running since 12:03 UTC as background tasks of the orchestrator session: image and Codex relay for the home
+  page job (`IMAGE_RELAY_USED=1`, `CODEX_RELAY_USED=2`) and the image relay for Menu Design (restarted for the
+  lock); Menu Design's Codex relay since 04:24. Each stops after 36 hours.
