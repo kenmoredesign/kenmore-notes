@@ -313,3 +313,25 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - Running since 12:03 UTC as background tasks of the orchestrator session: image and Codex relay for the home
   page job (`IMAGE_RELAY_USED=1`, `CODEX_RELAY_USED=2`) and the image relay for Menu Design (restarted for the
   lock); Menu Design's Codex relay since 04:24. Each stops after 36 hours.
+
+## Menu Design handed back and filed; third stale login (2026-12-21)
+
+- **Hand-back.** Alex approved the menus in the Menu Design session on 2026-12-21 19:16 UTC ("looks good, you can
+  pass it to the main session"; read in the session's own record, run `20261218-162517-menu-design-2107054`). Filed:
+  ops `wordpress/menu-design-2026-12/` (commit 7eabf46), review folder `kenmoredesign/review/menu-design/
+  approved-2026-12-21/`, marketing `plans/home-redesign.md` › "Menus approved (2026-12-21)", roadmap task ticked,
+  FACTS.md fact 15 (the two office addresses, Alex's words of 2026-12-19).
+- **What the ignore rules skipped and I added by hand** (`git add -f`): `passes/*-NOTES.md` and three small
+  pictures under `out/assets/site/` (the charcoal calendar, the LinkedIn and YouTube logos). Not in git, on the
+  box only: `out/shots/`, `out/assets/img/standin-*.webp`, the `passes/*-before/` folders, `pplx/`.
+- **Own check of a hand-back, reusable:** a Playwright script that opens each one-file review page at 1440 and 390,
+  clicks every panel button and the burger, scrolls, photographs each state and reports console errors, requests
+  that leave the file and sideways scroll. This session's copy was in the scratchpad (not kept); it is about 80
+  lines and uses `~/ops/tools/node_modules/playwright`.
+- **Stale login again.** At 2026-12-21 14:47:11 UTC the host's `~/.claude/.credentials.json` was replaced (inode
+  130303). The home page design session (t47, started 2026-12-20 12:04) showed "Login expired · Please run /login"
+  the next time Alex wrote to it. Earlier renewals seen: 2026-12-18 14:5x and 22:51. The Menu Design session (t46)
+  was not hit this time: Alex logged in inside it on 2026-12-18, so it holds its own login. Fix stays the same:
+  Alex types `/login` in the terminal. The durable fix in `tools/agent-sandbox` still waits for his yes.
+- The Menu Design terminal and its two relays stay up until Alex says to close them (relays: 0 of 10 renders,
+  2 of 12 Codex runs used).
