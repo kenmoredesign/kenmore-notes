@@ -359,3 +359,14 @@ the old inode with the old renewal token, which the host's renewal has made inva
   by checksum, dev's host name read as www's. About one minute. 2026-12-21 19:35 UTC: files equal (17,501), posts
   equal except www's drafts 20485 and 20486, metadata equal (490,849 rows), options differ in 43 site-specific rows
   (licence, cron, `blog_public`, `active_plugins` and others), ties differ in 3 rows (the drafts).
+- **Fourth stale login, and the pattern (2026-12-21, 22:49 UTC).** The host's `~/.claude/.credentials.json` was
+  replaced at 22:49:11 UTC (inode 130308); the dev build session (t48, started 19:38) showed "Login expired ·
+  Please run /login" on Alex's next message and Herdr reported "blocked (auth)". Alex typed `/login` himself.
+  Renewals seen so far: 2026-12-18 14:5x and 22:51, 2026-12-21 14:47 and 22:49, so the host renews about every
+  8 hours (around 14:50 and 22:50 UTC, and by that step probably 06:50; the 06:50 one has not been observed). A
+  sandbox session started before a renewal loses its login at the next message, unless someone has logged in
+  inside it (then it holds its own login). The build had reached: footer on dev (stage 2, part 1), waiting for
+  Alex's look; state in `redesign-dev-2026-12/STATUS.md`.
+- **dev's password box:** login name `kenmore`; the password is in ops
+  `wordpress/incident-2026-12-03/raw/secrets/dev-basic-auth.password` (mode 600, not in git; never printed by a
+  session). Sandboxed sessions cannot see that file. The box shows only for addresses that are not in the geo map.
