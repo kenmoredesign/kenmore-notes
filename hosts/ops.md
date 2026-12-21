@@ -335,3 +335,27 @@ the old inode with the old renewal token, which the host's renewal has made inva
   Alex types `/login` in the terminal. The durable fix in `tools/agent-sandbox` still waits for his yes.
 - The Menu Design terminal and its two relays stay up until Alex says to close them (relays: 0 of 10 renders,
   2 of 12 Codex runs used).
+
+## Third direct session: the dev build, in the ssh profile with its own browser (2026-12-21)
+
+- Alex, 2026-12-21: the two design sessions "are all done"; "spin up an Opus session that will handle the
+  implementation of this design to dev. Nothing touched www." Closed on that word: terminals t46 and t47 (`hc kill`,
+  `hc rm`), the four relays stopped (TaskStop). Run states stay 14 days, so either can be resumed.
+- **Build session:** `agent-run --profile ssh --job ~/ops/wordpress/redesign-dev-2026-12 --name redesign-dev --
+  claude --remote-control "Redesign dev build" --model claude-opus-5-5 --permission-mode auto "<start message>"`,
+  terminal t48, run `20261221-193851-redesign-dev-4056755`. Remote Control works in the ssh profile too (the
+  terminal printed "/remote-control is active" and a link).
+- **A job-level `CLAUDE.md`** holds the hard rules (dev only, backups, CHANGES, forms, translations). The sandbox
+  sees only the job folder, so the ops and wordpress CLAUDE.md files are not loaded there; a CLAUDE.md in the job
+  folder is, and it comes back after a summary of the conversation. The job itself is in `BRIEF.md`.
+- **Browser in the ssh profile:** that profile has none. Copy `~/ops/tools/node_modules` and
+  `~/.cache/ms-playwright/chromium_headless_shell-<n>` into `<job>/tools/browser/` (280 MB, git-ignored) and point
+  `PLAYWRIGHT_BROWSERS_PATH` at it from the script (`redesign-dev-2026-12/tools/shot.js`). Tested inside the
+  sandbox before the start with `tools/agent-sandbox --profile ssh --job <job> -- bash -c '…'`: `ssh kd-site`
+  works, `wp dev option get home` answers dev, dev answers 200 without a password (the sandbox goes out with the
+  Ops box's address, which dev's geo map lets through), one full-page screenshot of dev's home page.
+- **Before-fingerprints:** `redesign-dev-2026-12/baseline/take-baseline.sh <tag>` (orchestrator only, read-only):
+  wp-content files of www and dev by md5; posts, post metadata, options and the menu, language and translation ties
+  by checksum, dev's host name read as www's. About one minute. 2026-12-21 19:35 UTC: files equal (17,501), posts
+  equal except www's drafts 20485 and 20486, metadata equal (490,849 rows), options differ in 43 site-specific rows
+  (licence, cron, `blog_public`, `active_plugins` and others), ties differ in 3 rows (the drafts).
