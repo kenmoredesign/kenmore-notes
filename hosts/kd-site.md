@@ -1484,3 +1484,31 @@ www since this deploy:
 - **Yoast's record of the home pages** (`wp_yoast_indexable`): og image source `first-content-image`,
   `home-agentic-night.png`, on www and on dev after the build's undo rehearsal; with `_thumbnail_id` 19688 the next
   save turns it into the featured image, the same picture.
+
+### Second hand-back of the redesign build and its SEO check (2026-12-22, 14:48–15:04 UTC)
+
+- **On dev since the first check** (build session, Alex's orders; ops `wordpress/redesign-dev-2026-12/CHANGES.md`): fox wink
+  on every load; phone dock hidden from the closing section down; `template-forex-crm.blade.php` (Forex CRM 421 and Prop
+  Firm CRM 5115 with translations) prints the home page's platform card, h2 "Connects to the Trading Platforms You Already
+  Have", the old sentence and gallery gone; `auhfc_settings_sitewide` footer box emptied (it held the dev stand-in for
+  Chatwoot); `app/consent.php` banner text without the chat, translations in `kdm_i18n`; developers section with three
+  tabs. dev = build in 54 files; www unchanged against the `before` fingerprints (third time).
+- **Chatwoot does not leave www through the deploy.** The deploy saves and puts back www's own `head`, `body` and `footer`
+  keys of `auhfc_settings_sitewide` (`deploy-dev-to-live.sh` lines 409, 528–610; the refresh record itself is root-only and
+  was not read). www's page still has `chatwootSDK.run` and its real tag manager id while dev has `GTM-DEVTEST1`. To
+  remove the chat on www the footer box has to be emptied on www itself after the deploy (wp-admin, Tools → Head &
+  Footer Code), then a cache clear. Told Alex.
+- **Home page SEO facts:** title and description of page 1830 are stored in `_yoast_wpseo_title` and
+  `_yoast_wpseo_metadesc`, so they do not follow the page text; og:image comes from the featured image 19688
+  (`home-agentic-night.png`, no longer shown on the page). Most of the new page's text is printed by the theme, so Yoast's
+  content lights judge `post_content` only. `agent-guide.md`, `features.md` and `llms.txt` are hand-kept files and do not
+  read `post_content`; `agent-guide.md` still lists xOpenHub.
+- **Search Console before-numbers** (90 days to 2026-12-19): `/` 106 clicks, 1,277 impressions (brand queries);
+  `/forex-solutions/forex-crm/` 19 and 12,822; `/prop-firm-solutions/prop-firm-crm/` 14 and 4,928. Full lists: ops
+  `wordpress/redesign-dev-2026-12/reports/seo-check/gsc.txt`.
+- **How the check was run:** pages saved once with curl (www plain, dev plain, dev `?nc=`), then the claude-seo plugin's
+  `page_checks.py --file <html> --base-url <url> --headers-json <file>` on the saved copies (no extra requests), own
+  comparison scripts in `tools/orchestrator/seo_*.py`, `gsc_query.py --domain kenmoredesign.com --days 90 --limit 25000
+  --dimensions query,page --json` filtered by page locally, and a Playwright loading test. The plugin runs from the
+  orchestrator session as `~/.claude/plugins/cache/agricidaniel-claude-seo/claude-seo/2.7.1/scripts/claude-seo run <script>`.
+  Google's tools cannot reach dev (password, noindex).
