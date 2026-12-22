@@ -1439,3 +1439,42 @@ www since this deploy:
   but then awaits other work before measuring, so a scroll in between can put the header over the threshold
   (reading of the code, not reproduced). Any fixed header needs `rocket_lrc_exclusions`; planned with the menu
   build (marketing `plans/home-redesign.md`, "Menu design"), not started.
+
+### 2026-12-22: redesign build on dev (new home page, top menu, row, footer), checked; not deployed
+
+- **State:** dev carries the approved home page and menus since 2026-12-22 01:28 UTC (build session, ops
+  `wordpress/redesign-dev-2026-12/`: `HANDBACK.md`, `CHANGES.md`, `build/`, `backup/`, `apply-dev.sh`,
+  `revert-dev.sh`). www is unchanged (fingerprints `baseline/*-before` vs `*-after`). Deploy is Alex's.
+- **What it is on dev:** 53 files under `themes/sage/` (50 new: `app/kdm.php`, `app/kdh.php`,
+  `views/partials/kdm-header|kdm-footer.blade.php`, `views/template-home.blade.php`, `views/partials/kdh/*`,
+  `assets/kdm/`, `assets/kdh/`; 3 changed: `resources/functions.php`, `partials/header.blade.php`,
+  `partials/footer.blade.php`). Home page 1830 and its ten translations: new `post_content`, template
+  `views/template-home.blade.php`, `_thumbnail_id` 19688. New option `kdm_i18n` (autoload off): the theme's own
+  translations of 66 new texts; not editable on the translation plugin's screen. Max Mega Menu inactive. The row
+  under the header still comes from the four WordPress menus (walker in `app/kdm.php`, filters on
+  `wp_nav_menu_args` / `pre_wp_nav_menu` for `menu_class` `page-nav`); header and footer links are set in
+  `app/kdm.php`, not in wp-admin. `KDM_NEWSLETTER` (true on dev, the form sends nothing) and `KDM_PHONE_LOGO`
+  (`compact`) are constants there.
+- **WP Rocket lazy render skips anything that contains an SVG `<use>`** (`LazyRenderContent/Frontend/Processor/
+  Dom.php`, `getElementsByTagName('use')->length > 0` → `continue`, no descent). The new footer's fox has one and
+  the footer sits in `div.wrapper`, so no element of any page gets `data-rocket-location-hash` any more (0 on 7
+  cached dev pages; www's `/about-us/` has 4 `data-wpr-lazyrender` today). Header safe; lazy rendering of lower
+  sections is off site-wide as a side effect. The theme's `rocket_lrc_exclusions` list (`kdm-head`, `kdm-scrim`,
+  `kdm-fam`, `kdm-foot`, `kdh-hero`) does not cover `section.page-nav-section` (the row; `kdm-fam` is a `<nav>`,
+  never hashed) nor `.kdh-dock`; reported to the build session. `wp_rocket_no_licence` is 0 on www and dev.
+- **"Clear cache" in WP Rocket renews `minify_css_key` and `minify_js_key`** inside `wp_rocket_settings`, so that
+  option's checksum changes with every cache clear; it is not a settings change. Compare options key by key with
+  ops `redesign-dev-2026-12/tools/orchestrator/optkeys.py` (prints key names only).
+- **Minified copies go stale again after each theme edit:** dev's `cache/min/1/…/kdm.css` and `kdm.js` dated
+  23:45 UTC served a row without phone pinning while `?nc=` showed it pinned. Plain addresses are only right after
+  a cache clear that follows the last edit. The deploy empties www's cache folders.
+- **Older faults seen, not from the build:** `assets/kenmore/js/scripts.js:467` (smooth scroll on every
+  `a[href^="#"]`) throws when the target does not exist, e.g. on "Cookie settings" (`#cookie-settings`); the banner
+  still opens; same code on www. Escape does not close the contact pop-up. dev's error log fills with warnings
+  from five old Blade templates (`template-solutions`, `template.menu.hero`, `template.menu-api`,
+  `template.no.menu.page`, `partials/cta`) and `Controllers/FrontPage.php:24` whenever a page is built uncached.
+  "Additional CSS" (post 2166, `custom_css`, 32 KB, printed inline on every page) still holds the Max Mega Menu
+  rules. dev prints no canonical and `noindex, nofollow` (dev setting; www keeps `blog_public` on deploy).
+- **Yoast's record of the home pages** (`wp_yoast_indexable`): og image source `first-content-image`,
+  `home-agentic-night.png`, on www and on dev after the build's undo rehearsal; with `_thumbnail_id` 19688 the next
+  save turns it into the featured image, the same picture.

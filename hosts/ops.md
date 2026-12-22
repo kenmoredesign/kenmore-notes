@@ -370,3 +370,19 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - **dev's password box:** login name `kenmore`; the password is in ops
   `wordpress/incident-2026-12-03/raw/secrets/dev-basic-auth.password` (mode 600, not in git; never printed by a
   session). Sandboxed sessions cannot see that file. The box shows only for addresses that are not in the geo map.
+
+## Checking a dev build handed back by a direct session (2026-12-22)
+
+- The dev build (`redesign-dev-2026-12`) handed back at 01:28 UTC; the check took about two hours. Order that
+  worked: (1) `baseline/take-baseline.sh after` and diff against `before` for www and dev, options key by key;
+  (2) md5 of dev's changed files against `build/`, content md5 of changed posts against `build/db/`; (3) an Opus
+  subagent reading only the job folder for a code review, its claims re-checked on dev before they are reported;
+  (4) `tools/orchestrator/sweep.js` (43 addresses × 1440 and 390, one page at a time, about 10 s a page);
+  (5) `interact.js`, `widths.js`, `parts.py`, `cmp.py`, `rows.py` one after another (one crawl at a time).
+- The test browser aborts every request that is not a GET (`page.route`), so forms can be pressed without
+  sending and WP Rocket's beacon reports nothing. Calendly's own page posts to `dfp.calendly.com`; those show up
+  as blocked and are not ours.
+- A `?nc=` address is never optimised by WP Rocket: no minify, no defer, no lazy-render marks. Anything about
+  those has to be read from plain addresses (curl is enough for the marks).
+- The build session's clock labels in STATUS.md ran about two hours ahead of UTC and seven CHANGES.md lines carry
+  the wrong day; take times from file mtimes and the database, not from the labels.
