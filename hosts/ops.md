@@ -407,3 +407,24 @@ the old inode with the old renewal token, which the host's renewal has made inva
   those has to be read from plain addresses (curl is enough for the marks).
 - The build session's clock labels in STATUS.md ran about two hours ahead of UTC and seven CHANGES.md lines carry
   the wrong day; take times from file mtimes and the database, not from the labels.
+
+## Follow-up build session on Opus 5.6; model newer than the installed Claude Code (2026-12-22)
+
+- Alex, 2026-12-22: "spin up a new Opus 5.6 session that I can remotely control from here with the task to attend to
+  all these. I agree with all your calls. I also have a few changes I want to make on contact us / demo pages."
+- **Opus 5.6 on Claude Code 2.1.341:** `claude -p --model claude-opus-5-6` answers and the JSON result names
+  `claude-opus-5-6` under `modelUsage`; a made-up id is refused ("may not exist or you may not have access"). The
+  client prints `[claude-code:unrecognized_model]` and "assumes a context window of 1m tokens". The docs
+  (code.claude.com/docs/en/model-config, read 2026-12-22) say "Use Claude Code v2.1.354 or later with Opus 5.6 and
+  Sonnet 5.6"; newest published is 2.1.355 (`npm view @anthropic-ai/claude-code version`). Not updated: Alex's decision.
+  Probe a model inside the sandbox: `agent-sandbox --name <n> --job <empty folder> -- claude -p --model <id>
+  --output-format json "<one word>"`.
+- **Session:** `agent-run --profile ssh --job ~/ops/wordpress/redesign-dev-2026-12 --name redesign-dev-2 -- claude
+  --remote-control "Redesign dev build 2" --model claude-opus-5-6 --permission-mode auto "<start message>"`, terminal
+  t4b, run `20261222-154019-redesign-dev-2-404079`. Same job folder as the first build session, so one change list and
+  one undo: the task is `BRIEF-2.md`, the job's `CLAUDE.md` got a section that names it, and the first session (t48)
+  was told to stand down and confirmed. Its unwritten working notes went into `ref/notes-from-first-session.md`.
+  Lesson: ask a session that hands over for what it knows and has not written down.
+- An empty folder `~/ops/wordpress/_probe-model` is left from the model probe: a safety check refused the `rmdir`
+  because it was the shell's working folder. Alex's to remove, or leave.
+
