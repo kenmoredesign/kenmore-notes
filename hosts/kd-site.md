@@ -1462,6 +1462,12 @@ www since this deploy:
   sections is off site-wide as a side effect. The theme's `rocket_lrc_exclusions` list (`kdm-head`, `kdm-scrim`,
   `kdm-fam`, `kdm-foot`, `kdh-hero`) does not cover `section.page-nav-section` (the row; `kdm-fam` is a `<nav>`,
   never hashed) nor `.kdh-dock`; reported to the build session. `wp_rocket_no_licence` is 0 on www and dev.
+  **Fixed 01:57 UTC, re-checked:** `page-nav-section` is on the list. WP Rocket marks three levels only
+  (`rocket_lrc_depth` 2 in `Processor/HelperTrait.php`: body's children, their children, and theirs = `div.wrapper`,
+  `div.page`, and the page's top blocks). So on this theme only direct children of `div.page` can be marked: header,
+  scrim, row section, the page's sections, footer, and also the five `div.modal` pop-ups and the cookie banner
+  `div.kdc-b` (both older than this build). The home page is one block `div.kdh` at the top; its hero and phone dock
+  lie deeper and cannot be marked, so the list entries `kdh-hero` and `kdh-dock` match nothing.
 - **"Clear cache" in WP Rocket renews `minify_css_key` and `minify_js_key`** inside `wp_rocket_settings`, so that
   option's checksum changes with every cache clear; it is not a settings change. Compare options key by key with
   ops `redesign-dev-2026-12/tools/orchestrator/optkeys.py` (prints key names only).
