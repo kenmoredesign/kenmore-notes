@@ -306,6 +306,14 @@ the old inode with the old renewal token, which the host's renewal has made inva
   `frontend-design`, and attached to the same Remote Control session as before (same bridge id in the record),
   so Alex's old link serves again. The new sandbox holds the host's current login file; the stale-login fault can
   still hit it later.
+- **Done a second time, 2026-12-22 10:20 UTC** (Alex: "I have one question to the Home page design session, can you
+  re-open it?"; the terminal had been closed on his word on 2026-12-21): same script and session id, new first
+  message in `resume-message.txt`, terminal `home-design` (t49), run state
+  `~/.local/state/agent-sandbox/20261222-102035-home-design-229587/`. The conversation was copied from the run of
+  2026-12-20 (the id does not change on a resume, so the newest run holds the whole 77 MB conversation); this time
+  also the `memory` folder beside the `.jsonl` and `uploads/<id>` (files Alex gave it). Copy done 9 s after the
+  start; the session greeted Alex 13 s after the start, with the same Remote Control link as before. The relays
+  were left stopped (one question); eight pictures of the home page on dev went into `<job>/from-dev-build/`.
 - Image relay: every render now runs under one shared lock, `~/.local/state/imagegen-relay.lock` (flock, held
   until the picture is copied), so several image relays may run and their renders never overlap. Tested with a
   stand-in for `imagegen`: two relays served two requests at the same moment, the second started 9 ms after the
