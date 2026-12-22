@@ -373,11 +373,11 @@ the old inode with the old renewal token, which the host's renewal has made inva
 
 ## Checking a dev build handed back by a direct session (2026-12-22)
 
-- The dev build (`redesign-dev-2026-12`) handed back at 01:28 UTC; the check took about two hours. Order that
+- The dev build (`redesign-dev-2026-12`) handed back at 01:28 UTC; the check took about half an hour (01:28–01:57 UTC). Order that
   worked: (1) `baseline/take-baseline.sh after` and diff against `before` for www and dev, options key by key;
   (2) md5 of dev's changed files against `build/`, content md5 of changed posts against `build/db/`; (3) an Opus
   subagent reading only the job folder for a code review, its claims re-checked on dev before they are reported;
-  (4) `tools/orchestrator/sweep.js` (43 addresses × 1440 and 390, one page at a time, about 10 s a page);
+  (4) `tools/orchestrator/sweep.js` (43 addresses × 1440 and 390, one page at a time, about 5 s a page);
   (5) `interact.js`, `widths.js`, `parts.py`, `cmp.py`, `rows.py` one after another (one crawl at a time).
 - The test browser aborts every request that is not a GET (`page.route`), so forms can be pressed without
   sending and WP Rocket's beacon reports nothing. Calendly's own page posts to `dfp.calendly.com`; those show up
