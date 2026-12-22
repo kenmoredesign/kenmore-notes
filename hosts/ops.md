@@ -428,3 +428,36 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - An empty folder `~/ops/wordpress/_probe-model` is left from the model probe: a safety check refused the `rmdir`
   because it was the shell's working folder. Alex's to remove, or leave.
 
+## Brochure redesign session; Codex "on a console" is not possible without giving up a protection (2026-12-22)
+
+- Alex, 2026-12-22: "make me a new Opus 5.6 session with the knowledge of our products and client type. You can also ask
+  the home page designer and developer to do a handoff for it ... I will use that session to redesign our corporate
+  brochure ... The session will need astra access ideally via console, but if no quality is sacrificed relay is fine as
+  well. name it \"Brochure redesign\" make it available in remote control."
+- **Session:** `agent-run --profile seo --job ~/ops/wordpress/brochure-redesign-2026-12 --name brochure -- claude
+  --remote-control "Brochure redesign" --model claude-opus-5-6 --permission-mode auto "<start message>"`, terminal t4c,
+  run `20261222-165149-brochure-461037`. Folder: `CLAUDE.md` (rules: facts, never a refusal, no real clients, nothing
+  sent out), `BRIEF.md`, `TOOLS.md`, `knowledge/` (FACTS, client notes, features, agent guide, case-study numbers),
+  `brand/` (Alex's logo package with `Kenmore-Brand-Guide.pdf` from the build job's `incoming/logos-full-final/`, the
+  approved web design, the built assets, the developer's hand-off), `tools/pdf.py`.
+- **Codex inside a Claude worker's sandbox (asked for, not done):** a second bubblewrap inside the sandbox fails
+  ("No permissions to create a new namespace"), so Codex cannot be given its own inner sandbox there. Codex in the same
+  sandbox, run with its safety prompts off, could read Claude's login file; the `codex` profile masks that file on
+  purpose (approved 2026-12-17). So the relay stays: same model and efforts, Codex in its own sandbox on
+  `<job>/codex-take`. A combined profile needs Alex's explicit yes to that trade.
+- **Relays, per job since today:** `CODEX_RELAY_MAX_RUNS`, `CODEX_RELAY_MAX_HOURS`, `IMAGE_RELAY_MAX_HOURS` (defaults 12,
+  36, 36); the Codex relay also accepts effort `ultra`. Brochure job: 20 runs, 168 hours, run name
+  `codex-take-brochure`; picture relay 10 renders, 168 hours, tag `brochure`. Both are background tasks of the
+  orchestrator session and end with it.
+- **PDF tools on Ops:** no `pdftoppm`, `pdftotext`, Ghostscript or qpdf. The claude-seo Python has Playwright, PIL and
+  WeasyPrint 70; PyMuPDF was installed into `<job>/tools/pylib` with that Python's pip (289 MB, not in git). `tools/pdf.py`
+  there makes a PDF from HTML with Chromium and page pictures from a PDF; tested in an seo sandbox. PDFs are RGB; a
+  press-ready CMYK file cannot be made on Ops.
+- **The current brochure** is an attachment of the first automatic email in SendPulse (Alex). The API shows the
+  automations and the email subjects (`/a360/autoresponders/<id>`), not the bodies or attachments, so it could not be
+  fetched; Alex gives it to the session.
+- Hand-offs: the first build session wrote `reports/brand-handoff-for-brochure.md` on request (copied to the brochure
+  folder as `brand/HANDOFF-developer.md`); it notes that the logo guide's orange and charcoal (#FF6600, #282B2C) differ
+  from the website's (#FA6C06, #2A2B2D). The home page design session (t49) could not answer: login expired again
+  (renewal of about 14:50 UTC); the request has to be sent again after Alex's `/login`.
+
