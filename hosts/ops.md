@@ -461,3 +461,19 @@ the old inode with the old renewal token, which the host's renewal has made inva
   from the website's (#FA6C06, #2A2B2D). The home page design session (t49) could not answer: login expired again
   (renewal of about 14:50 UTC); the request has to be sent again after Alex's `/login`.
 
+
+## Redesign sessions closed (2026-12-22, about 21:30 UTC)
+
+- Alex: "2 redesign dev sessions, home page design, menu design can be asked for handoff ... make sure all is in git.
+  and you can close those. Im still working on brochure." Closed with `hc kill` and `hc rm`: `redesign-dev` (t48),
+  `home-design` (t49), `redesign-dev-2` (t4b). Menu Design had been closed on 2026-12-21. The home page job's Codex
+  relay was stopped. Open: `brochure` (t4c) with its Codex relay and picture relay (background tasks of the
+  orchestrator session). Run states stay 14 days.
+- Before closing a build session: wait for its own hand-back, commit its folder, run the orchestrator's check while
+  the session can still fix something, then ask once for "anything not written down" (both build sessions and the
+  first one's notes are in `redesign-dev-2026-12/ref/notes-from-*.md`).
+- A session with an expired login cannot hand over; the home page designer's own `HANDBACK.md` was current
+  (13:35 UTC), so nothing was lost, but the brand hand-off asked of it for the brochure was never written.
+- Two sessions crawling dev from the Ops address share kd-site's request limit: wait for a session's own checks to
+  end before starting a sweep.
+- What the redesign folders keep outside git: ops `wordpress/NOT-IN-GIT.md`, section of 2026-12-22.

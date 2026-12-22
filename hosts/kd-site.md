@@ -1512,3 +1512,27 @@ www since this deploy:
   --dimensions query,page --json` filtered by page locally, and a Playwright loading test. The plugin runs from the
   orchestrator session as `~/.claude/plugins/cache/agricidaniel-claude-seo/claude-seo/2.7.1/scripts/claude-seo run <script>`.
   Google's tools cannot reach dev (password, noindex).
+
+### Redesign finished on dev; sessions closed; not deployed (2026-12-22, 21:30 UTC)
+
+- Alex: "we are done with site updates". State on dev (ops `wordpress/redesign-dev-2026-12/HANDBACK.md` section 8,
+  `reports/final-check-2026-12-22.md`): 57 built files (50 new, 7 changed against www; new since the SEO check:
+  `views/page.blade.php`, `views/template-contacts.blade.php`, `assets/kdm/kdm-pages.css`), 11 home pages with body
+  links to the two CRM pages, platform sentence without xOpenHub in `template-forex-crm.blade.php` and in the
+  SoftwareApplication data, `data-nosnippet` on the eight drawn screens, contact and demo layout, 48 translated SEO
+  titles and 2 descriptions, post_title of the Russian demo page 11001, 62 Russian button fields (`pre_footer_link`,
+  `pre_footer_link_text`, `button_left`, `link`, `link_cta`, `timeline_5_button_left`) saying "Заказать демо",
+  `_kt_source_hash` of 1830 set by hand to the new English text.
+- www unchanged against the `before` fingerprints at 20:45 UTC (fourth comparison). www still the old design at 20:26 UTC.
+- The translations of the home page were patched by hand for the two links (not by kenmore-translate). A page
+  translation job on a home page would send the whole page again and can bring older wording back.
+- `apply-dev.sh` and `revert-dev.sh` take 8 to 10 minutes each (one connection per item): run in the background, one
+  after the other. The rehearsal of 2026-12-22 20:1x–20:39 UTC took dev back to the `before` state and forward again.
+- Forms: every field, hidden value and the Calendly address on contact and demo in 11 languages equal www
+  (`tools/orchestrator/forms_cmp.py`, hidden `form_time` differs by load and is masked). The Calendly widget needs
+  about 9 s in a test browser before its size can be measured; a picture taken earlier shows only a loading mark.
+- Spanish demo buttons outside the top bar and home page were not scanned. `kdm_i18n` holds two unused texts of the
+  removed pause button. Nine translated titles are over 70 characters.
+- For the deploy: fingerprints of www first; the deploy replaces www's database with dev's, so the field changes
+  travel; afterwards the footer box of Head & Footer Code on www (Chatwoot) has to be emptied by hand and the cache
+  cleared; checks in `HANDBACK.md` section 7 and `reports/seo-check-2026-12-22.md` section E.
