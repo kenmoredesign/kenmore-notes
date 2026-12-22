@@ -314,6 +314,19 @@ the old inode with the old renewal token, which the host's renewal has made inva
   also the `memory` folder beside the `.jsonl` and `uploads/<id>` (files Alex gave it). Copy done 9 s after the
   start; the session greeted Alex 13 s after the start, with the same Remote Control link as before. The relays
   were left stopped (one question); eight pictures of the home page on dev went into `<job>/from-dev-build/`.
+- **Same day, 10:50 UTC: what the brought-back session asked for.** Alex gave it new work (variants for the
+  developers drawing, with Codex). It asked for the Codex relay and for a "browser download". Relay started again
+  as a background task with `CODEX_RELAY_USED=2` (the defaults are this job); its queued request ran at once.
+  The browser was never missing: the session looked in `~/.cache/ms-playwright` (empty in every new sandbox) and
+  not in `~/.local/share/claude-seo/ms-playwright`, which the seo profile binds and its own tools use. Proved with
+  `agent-sandbox --profile seo --job <job> -- ~/.local/share/claude-seo/.venv/bin/python -I -c '<open a page from
+  the folder, take a picture>'` (works; "Couldn't get any nameserver address" is printed and is harmless for a local
+  file). `TOOLS.md` of the job now has a Browser section; put one into every direct session's TOOLS.md.
+- **Which Codex the relay uses** (Alex asked, 2026-12-22): the claude user's own Codex login (`~/.codex/auth.json`,
+  made by Alex 2026-12-17 15:48; `config.toml` names a model and effort and no provider), so ChatGPT directly and
+  not Codex LB on jenny. Only the `imagegen` service user goes through Codex LB. A Claude worker has no Codex login
+  in its sandbox (only the `codex` profile binds it), hence the relay. Open with Alex: bind the Codex login into the
+  design sessions' profile so they run Codex themselves, and whether the claude user's Codex should go through the LB.
 - Image relay: every render now runs under one shared lock, `~/.local/state/imagegen-relay.lock` (flock, held
   until the picture is copied), so several image relays may run and their renders never overlap. Tested with a
   stand-in for `imagegen`: two relays served two requests at the same moment, the second started 9 ms after the
