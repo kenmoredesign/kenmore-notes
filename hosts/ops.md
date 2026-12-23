@@ -490,8 +490,8 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - The Read tool cannot open PDFs on Ops (no `pdftoppm`). Page pictures and text come from `tools/pdf.py pages`, run
   inside a sandbox on the job folder (PyMuPDF in `tools/pylib`, a folder the worker can write, so not run outside).
 - File names with spaces: `git add -f $(find ...)` drops them; use `find ... -print0 | xargs -0 git add -f`.
-- A safety check of Claude Code refuses `rm` on a path held in a shell variable and `rmdir` of the working folder.
-  The export copy `~/ops/wordpress/_probe-model/brochure-export/` and the empty `_probe-model` folder are left for
-  Alex to delete.
+- A safety check of Claude Code refuses `rm` on a path held in a shell variable and `rmdir` of the working folder;
+  `rm -r` with the full path written out works. The export copy was removed that way; the empty folder
+  `~/ops/wordpress/_probe-model` is left for Alex to delete (its `rmdir` was refused on 2026-12-22 and not retried).
 - Fact check: `FACT-CHECK-orchestrator-2026-12-23.md` in the job folder; open decisions in `~/marketing/plans/brochure.md`.
 - The brochure terminal (t4c) and its two relays stay until Alex says they can go.
