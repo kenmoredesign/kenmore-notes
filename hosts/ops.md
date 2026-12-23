@@ -477,3 +477,21 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - Two sessions crawling dev from the Ops address share kd-site's request limit: wait for a session's own checks to
   end before starting a sweep.
 - What the redesign folders keep outside git: ops `wordpress/NOT-IN-GIT.md`, section of 2026-12-22.
+
+## Brochure handed back and filed (2026-12-23)
+
+- The Brochure redesign session handed back on 2026-12-23 (Alex: "the brochure final"; to me: "Make sure the notes/files
+  are stored somewhere on git so we can pick up when we need to edit it. Make sure we have all source files in the
+  package."). Filed in ops `wordpress/brochure-redesign-2026-12/` (commits `cbf60c8`, `b1b84c6`): `README.md` is the
+  pick-up guide; source of the final in `out/v16/` + `out/shared/`; final PDF in `out/final/`.
+- **Proof that a package in git is complete:** `git archive HEAD <folder> | tar -x -C <empty folder>`, then build in a
+  sandbox whose job folder is that export, then compare text and page pictures with the final (PIL `ImageChops`). The
+  brochure came out identical (4,913 characters, seven pages pixel for pixel, 2,087,512 bytes).
+- The Read tool cannot open PDFs on Ops (no `pdftoppm`). Page pictures and text come from `tools/pdf.py pages`, run
+  inside a sandbox on the job folder (PyMuPDF in `tools/pylib`, a folder the worker can write, so not run outside).
+- File names with spaces: `git add -f $(find ...)` drops them; use `find ... -print0 | xargs -0 git add -f`.
+- A safety check of Claude Code refuses `rm` on a path held in a shell variable and `rmdir` of the working folder.
+  The export copy `~/ops/wordpress/_probe-model/brochure-export/` and the empty `_probe-model` folder are left for
+  Alex to delete.
+- Fact check: `FACT-CHECK-orchestrator-2026-12-23.md` in the job folder; open decisions in `~/marketing/plans/brochure.md`.
+- The brochure terminal (t4c) and its two relays stay until Alex says they can go.
