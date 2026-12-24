@@ -1607,3 +1607,24 @@ www since this deploy:
   versions equal the start; 43 other pages identical; forms equal www. `/var/log/nginx/dev-error.log`: only the old
   template's known warnings. The page calls `ticker.kenmorefx.net` every 5 seconds (Alex's ticker).
 - Translations (ten, one job at a time) started after 16:36 UTC.
+
+### New forex web design page on dev: ten translations done and checked (2026-12-24, 16:26–17:10 UTC; not deployed)
+
+- Ten `kt_translate_post` jobs for 3980 (actions 377614–377623, fr es ru tr zh ko ja ar fa he), one at a time, each
+  complete in 36–46 s, right the first time. The job copies `_wp_page_template`, so each translation switched to
+  the new look when its job ended; title, SEO title, description and old fields were put back from the backup by
+  the worker's `tools/own/translate.py` (job `~/ops/wordpress/forex-page-dev-2026-12`).
+- On translated pages the plugin swaps its menu words anywhere in the page text; `app/fwd.php` puts an empty
+  comment after the first letter of each word inside the drawings so they stay English.
+- The plugin rewrites the page's links (`/demo/` and two plan pages, stored without host) to the language's page at
+  output time.
+- `data-nosnippet` is on the drawn sample screens and the ticker (10 places; on a `div` with `display: contents`
+  around svg drawings, because Google honours it only on div, span and section).
+- Demo buttons inside the page set to the top bar's wording in es, ru, tr, he (17:02 UTC); `tools/own/labels.json`
+  keeps them after a later run.
+- My final check: www untouched; dev = build (28 files) + 11 pages + `_kt_source_hash` of 3980 + four revisions;
+  search-facing tags of the 11 versions equal the start (H1 of eight translations now fully translated); 33 other
+  pages identical; forms equal www (2,607 values); no job pending, `kt_auto` 1; error log: only old-template
+  warnings. Open with Alex: a Japanese sentence, three style points, fact check, iPhone and Safari, dev's cache.
+- WP Rocket on dev served the minified `fwd.css` from before a change until the cache is cleared (seen by the
+  worker); the deploy needs the same clearing.

@@ -547,3 +547,9 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - **Stages:** 0 look and plan, 1 English on dev, then it stops for my check; 2 the ten translations by
   kenmore-translate, one at a time, only after my go. Post 3980 before: template `views/template.menu.hero.blade.php`
   (two `_wp_page_template` rows), content md5 3105173f…, `kt_auto` 1, no job pending.
+
+- 2026-12-24 17:10 UTC: the forex page worker (t4g) handed back: English and ten translations on dev, my two checks
+  passed (`forex-page-dev-2026-12/reports/orchestrator-check-english-2026-12-24.md`, `…-final-2026-12-24.md`). Its
+  terminal stays open for Alex's decisions (a Japanese sentence, three style points); close it on his word. Check
+  scripts I added for a page build: `reports/orchestrator-after.py <tag>` (tags of 11 versions and whole-HTML
+  compare of the baseline's other pages) and `reports/orchestrator-look.js <path> <tag> [expect.json]`.
