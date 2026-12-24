@@ -1536,3 +1536,19 @@ www since this deploy:
 - For the deploy: fingerprints of www first; the deploy replaces www's database with dev's, so the field changes
   travel; afterwards the footer box of Head & Footer Code on www (Chatwoot) has to be emptied by hand and the cache
   cleared; checks in `HANDBACK.md` section 7 and `reports/seo-check-2026-12-22.md` section E.
+
+### Spam wave on www's lead forms (read 2026-12-24, 09:10 UTC; counts only)
+
+- `leadlog_kenmore_sage`: 48 leads made in October (from the 9th), 58 in November, 170 in December to the 24th 09:00
+  UTC. Normal days 1 to 6; **2026-12-23: 80, 2026-12-24: 25 by 09:00.** The wave started 2026-12-23 in the 12:00 UTC
+  hour: 106 submissions from 13 sender addresses (100 from addresses with five or more), 82 with a link in the
+  message, browser-like user agents, 15 to 60 s between page load and send. Status `created` for 104; a SendPulse
+  contact for 105. The form's hidden field (status `honeypot`) and its time field stop none of it.
+- The handler refuses nothing on the server: all checks are in the browser (the new session's stage 1 report, ops
+  `wordpress/forms-webdesign-2026-12/reports/stage-1.md`).
+- Before the wave a link in the message was normal for about one lead in seven (13 of 106 in October and November).
+- Payload fields of the lead log (names): firstname, lastname, email, phone, code, im, im_type, company, website,
+  website_url, message, buyer_type, still_needs, form_context, form_time, form_elapsed, page_url, first_page,
+  last_page, ip_city, ip_country, ip_timezone, _request. Count with `JSON_EXTRACT(payload,'$.field')`; never print rows.
+- Protection is being built on dev by the direct session of 2026-12-24; it reaches www only with the deploy. Quick
+  relief is Cloudflare's (Alex): block the sender addresses. Open decisions: `~/marketing/plans/form-spam.md`.

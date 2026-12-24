@@ -495,3 +495,28 @@ the old inode with the old renewal token, which the host's renewal has made inva
   `~/ops/wordpress/_probe-model` is left for Alex to delete (its `rmdir` was refused on 2026-12-22 and not retried).
 - Fact check: `FACT-CHECK-orchestrator-2026-12-23.md` in the job folder; open decisions in `~/marketing/plans/brochure.md`.
 - The brochure terminal (t4c) and its two relays stay until Alex says they can go.
+
+## Direct session for the contact forms and two web design pages (2026-12-24)
+
+- Alex, 2026-12-24: "can you spin up an Opus 5.6 session, I will make some changes to the Contact us pages
+  (validations, spam prevention), and we will design a brand new forex web design, prop firm web design pages." and
+  "make sure this session hs access to notes about the home page as it will be in the similar style."
+- **Session:** `agent-run --profile ssh --job ~/ops/wordpress/forms-webdesign-2026-12 --name forms-webdesign -- claude
+  --remote-control "Contact forms and web design pages" --model claude-opus-5-6 --permission-mode auto "<start
+  message>"`, terminal t4d, run `20261224-091522-forms-webdesign-1498074`. Codex relay (run name
+  `codex-take-forms-webdesign`, 20 runs, 168 h) and picture relay (tag `forms-webdesign`, 10 renders) started first.
+- **A new job folder, not the redesign's:** the redesign is on dev and not deployed, so this job is a second layer
+  with its own before-fingerprints (09:14 UTC), change list and undo. Rule 3 of its `CLAUDE.md` and a note in
+  `redesign-dev-2026-12/STATUS.md`: never run the redesign's apply or revert while the new job has changes on dev;
+  way back = new job first, then the redesign. Part 1 (forms) must be revertible without Part 2 (pages).
+- **What went into the folder:** `ref/README.md` is the index. New kinds of reference this time: counts from the live
+  lead log (`ref/spam-profile-2026-12-24.md`), the home page design notes for a session that designs "in a similar
+  style" (`ref/home-page/`: designer's hand-back, the five looks, pass notes, pictures, the plan), the Search Console
+  numbers of the pages to be redesigned, the brochure's wording of the same offer. Browser for the ssh profile:
+  `cp -a` of `redesign-dev-2026-12/tools/browser` (277 MB, not in git) plus `tools/shot.js`; tested in an ssh sandbox
+  together with the ssh login and dev's reachability.
+- Rules added for form work (8 to 12 of that `CLAUDE.md`): forms are sent only on Alex's order and marked TEST; a
+  real lead is never lost in silence; nothing that reaches SendPulse, the lead log or tracking changes without his
+  yes; no key in files; the lead log is counted, never printed.
+- To check what a worker really ran, search its transcript's `tool_use` commands; a line "site <file> <md5>" in its
+  output came from the local fingerprint files, not from the live site.
