@@ -612,3 +612,45 @@ the old inode with the old renewal token, which the host's renewal has made inva
   slash command. Type it with `hc keys <t> / c o m p a c t enter` on an empty input line.
 - **For the next job of this kind:** tell the sessions to look at pages as a few small contact sheets, not page
   by page, to compact between phases, and run them one after another unless speed matters more than the allowance.
+
+### Plans for 2027: resumed after the limit and finished (2026-12-24, 21:31 to 22:20 UTC)
+
+- **Result:** all four plans finished after two or three rounds, each re-checked by its own independent Opus reviewer:
+  FX marketing 45 pages, prop marketing 58, FX business 59, prop business 55. Final PDFs and the reviews:
+  `/srv/incoming/kenmoredesign/review/plans-2027/final/`; sources, research and hand-backs in ops
+  `wordpress/plans-2027-2026-12/<plan>/` (`out/` final, `out-v1/`, `out-v2/` earlier editions; reviews in `check/`).
+- **Resuming a Codex session that hit the usage limit:** on an empty input line `hc keys <t> / c o m p a c t`, read the
+  screen, then `hc keys <t> enter`; after "Context compacted" send the next message with `hc send`. Worked for three
+  sessions. The one whose thread was over the 15.7 MB websocket limit compacted too, after three and a half minutes of
+  retries.
+- **What compacting costs:** the compaction request sends the whole thread uncached (370k to 470k input tokens here):
+  about 10% of one Plus account's 5-hour window and 3% of its week, per session. A **fresh session that continues from
+  the files** costs about a third of that and needs no old thread: the second FX business session used 11.8M tokens in
+  all for the rest of round 2 and a third pass, the fresh prop marketing session 3.1M for its third pass. For a
+  follow-up pass, start fresh with a precise brief (which files to read, which points to fix, "change nothing else").
+  To carry the old session's knowledge over, copy its own compaction summary (the `compacted` event in its
+  `rollout-*.jsonl`) into the job folder, after checking that it holds no key-like text.
+- **Codex LB, observed:** right after compaction one session got "502 Bad Gateway: Previous response owner account is
+  unavailable; retry later". Its compaction had been served by an account that then reached its limit, and the thread's
+  next request was not passed to another account. A fresh session went to an account with room. So: a stuck thread
+  waits for its own account's reset, or is replaced by a fresh session.
+- **Usage in the end:** six sessions, 149M tokens in all (97% cached input). The account that reset at 21:29 UTC went
+  from 0 to 93% of its 5-hour window (resets 02:33 UTC on 25 December) and from 36 to 52% of its week (resets
+  2026-12-27 08:20 UTC). The other two stood at 76 to 100% (5-hour, reset 00:07 and 00:25 UTC) and 47 to 53% (week).
+  imagegen and the Codex relays share this pool.
+- **What the reviews caught that the sessions' own checks did not** (worth putting into the brief next time): links to
+  platform vendors' sites in the sources (two of them sell a CRM of their own; now a rule: platform names as plain
+  text only, no vendor links); a market recommended although the cited regulator page says the activity is not
+  authorised there; a funding headline that the plan's own model contradicted; one platform named eight times;
+  closing pages that differed from the brochure's. The first round also read like a controls manual in all four:
+  say in the brief that the reader is a founder and that rule 4 (nothing invented) is about facts, not about advice.
+- Closed at the end: the Perplexity relay (102 questions answered in round 2, 144 in all: fxm 31, prm 32, fxb 33,
+  prb 48), the six terminals, the six key links under `~/.local/state/agent-sandbox/<run>/codex/codex-lb.env`.
+- Link test of the four final PDFs (`check/links.py`, one request a second): 189 addresses answer 200; 16 answer 403
+  to this server's client (ico.org.uk, help.x.com, nfa.futures.org, bsp.gov.ph, bvifsc.vg, dfsa.ae, sec.gov,
+  consumerfinance.gov, fatf-gafi.org, cmegroup.com) and 6 on ftc.gov answer 404, as every ftc.gov address does from
+  here. None of these is evidence of a dead link; a person's browser is the test for them.
+- The FX business plan got two sentences from the Marketing session itself after its last review (the pool had too
+  little left for a session): build, proof and audit run with
+  `~/ops/tools/agent-sandbox --profile codex --job <job> -- bash -c 'python3 <plan>/out/src/build.py && …'`,
+  so a session's build script never runs outside the sandbox.
