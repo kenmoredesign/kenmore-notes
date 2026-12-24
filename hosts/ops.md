@@ -597,3 +597,18 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - Codex 0.178.0: sub-agents are on by default (`multi_agent`), `view_image` reads PNG. The session's own log is
   `<run>/codex/sessions/**/rollout-*.jsonl` (model and effort in `turn_context`).
 - At the end: remove each run's key link (`<run>/codex/codex-lb.env`), stop the relay, close the terminals.
+
+### Plans for 2027: what the four sessions cost, and the usage limit (2026-12-24, 20:28 UTC)
+
+- Round 1 (19:31 to 19:58 UTC): all four finished, about 10 to 12 million tokens each (97% cached input, 56k to 67k
+  output). Round 2 (from 20:09, after four Opus reviews found the plans rule-clean but manual-like): by 20:28 three
+  ChatGPT Plus accounts of the Codex LB pool were at 92 to 100% of their 5-hour window ("You've hit your usage
+  limit"), weekly 21 to 38% before, 36 to 53% after. Windows reset 21:29 UTC, 00:07 and 00:25 UTC (25 December).
+  imagegen and the Codex relays draw on the same pool, so they are blocked until then as well.
+- Why so much: each request carried 370k to 430k tokens of history, much of it page pictures the session had
+  looked at. One session (forex business) also failed with "response.create is too large for upstream websocket
+  (16.5 MB > 15.7 MB)": too many pictures in the thread.
+- `hc send` wraps the text as a message (`<hc from="…">…</hc>`), so "/compact" sent that way is not Codex's
+  slash command. Type it with `hc keys <t> / c o m p a c t enter` on an empty input line.
+- **For the next job of this kind:** tell the sessions to look at pages as a few small contact sheets, not page
+  by page, to compact between phases, and run them one after another unless speed matters more than the allowance.
