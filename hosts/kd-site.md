@@ -1552,3 +1552,24 @@ www since this deploy:
   last_page, ip_city, ip_country, ip_timezone, _request. Count with `JSON_EXTRACT(payload,'$.field')`; never print rows.
 - Protection is being built on dev by the direct session of 2026-12-24; it reaches www only with the deploy. Quick
   relief is Cloudflare's (Alex): block the sender addresses. Open decisions: `~/marketing/plans/form-spam.md`.
+
+### Lead form protection on dev (Part 1 of forms-webdesign-2026-12, checked 2026-12-24 13:07–13:35 UTC; not deployed)
+
+- New `sage/app/lead-guard.php` (420 lines) and changes in `app/actions.php`, `resources/assets/actions.js`,
+  `partials/form.blade.php`, `kd-lead-form.css`, `functions.php`; one paragraph on the 11 privacy pages (502 and
+  translations). Order of the server checks: fields (refused, visitor corrects) → under 3 s → one-time token
+  (`admin-ajax.php?action=kd_form_token`, GET, HMAC with the nonce salt, 5 s to 2 h, single use through a transient)
+  → last page on this site → Turnstile (`kd_ts`, keys as constants `KD_TURNSTILE_SITE_KEY` / `KD_TURNSTILE_SECRET_KEY`
+  in each site's `wp-config.php`, put there by Alex) → company looks like a link. Stopped rows get the lead log
+  statuses `held`, `refused`, `spam`; wp-admin › Held leads lists `held, refused, honeypot, too_fast, failed`.
+- The form's HTML is unchanged; token and Turnstile are fetched by the script at submit, so nothing loads at page
+  load. Phone or messenger is now required (Alex).
+- Lead log tables `leadlog_kenmore_dev` and `leadlog_kenmore_sage` have the same columns (`status` varchar(20)); the
+  table name is built from `DB_NAME`. The deploy does not touch them.
+- Deploy facts read in `deploy-dev-to-live.sh`: `wp-config.php` is in `PRESERVE` and left out of the guard (lines 78,
+  160); after the sync the script empties `wp-content/cache`, `uploads/cache` and `uploads/elementor/css` (642–645).
+- Open points from my check (`reports/orchestrator-check-forms-2026-12-24.md`): Turnstile fails open on an unreadable
+  answer or a wrong secret; no rule for repeat senders or links; the Held leads page has no pages and no size cap;
+  two ways to lose a lead (failed log write; release click dying midway).
+- A headless browser gets no Turnstile answer (the session saw code 600010), so automated tests cannot prove a pass;
+  only a real test by a person does.
