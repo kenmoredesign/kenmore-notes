@@ -553,3 +553,24 @@ the old inode with the old renewal token, which the host's renewal has made inva
   terminal stays open for Alex's decisions (a Japanese sentence, three style points); close it on his word. Check
   scripts I added for a page build: `reports/orchestrator-after.py <tag>` (tags of 11 versions and whole-HTML
   compare of the baseline's other pages) and `reports/orchestrator-look.js <path> <tag> [expect.json]`.
+
+### Codex through Codex LB in a Herdr terminal (2026-12-24)
+
+- Alex: "Can you actually spin up a codex session? I mean like a new terminal in herdr … it needs to be the actual
+  codex with a folder … what it should really do is to connect to our codex LB endpoint." He put the key into
+  `~/.codex/codex-lb.env` himself (600, one line `CODEX_LB_API_KEY=…`; never read out, never printed).
+- **`~/ops/tools/codex-lb-run --job <dir> [--name <n>] [--model <id>] [--effort <e>]`** opens interactive Codex
+  (codex-cli 0.178.0) in a new Herdr terminal through `agent-run --profile codex`. No change to `tools/agent-sandbox`
+  and none to the host's `~/.codex/config.toml` (the relays keep using the ChatGPT login): after the terminal has
+  started, the script hard-links the key file into the run's own Codex home
+  (`~/.local/state/agent-sandbox/<run>/codex/`) and writes the provider settings there as `config.lb.toml`; the
+  command inside waits for both, copies the settings to `config.toml`, reads the key into its environment and
+  starts `codex`. Remove the link when the session is over (`rm <run>/codex/codex-lb.env`).
+- Provider entry = the one in ops `imagegen/codex-config.toml`: `model_provider = "codex-lb"`, `name = "openai"`,
+  `base_url = "http://100.85.194.92:2455/backend-api/codex"`, `wire_api = "responses"`, `env_key`,
+  `requires_openai_auth = false`, the actor header. Inside the sandbox the LB answers by Jenny's tailnet address;
+  `jenny.tail768f53.ts.net` does not resolve there.
+- Tested 16:20–17:26 UTC: the key lists 13 models on `/v1/models` (gpt-6.3-astra among them); `codex exec` in the
+  codex sandbox answered through provider `codex-lb`; an interactive terminal (t4h) answered a typed line and was
+  closed. `codex exec` without a terminal needs `</dev/null`, or it waits for stdin.
+- Limits: no ssh, no Claude login, no Remote Control; Alex types into the Herdr terminal.
