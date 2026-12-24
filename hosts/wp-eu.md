@@ -89,6 +89,7 @@ Active or inactive status cannot be read without the database. Everything below 
 
 - Theme: `astra` 4.13.8, 25M. No child theme.
 - mu-plugins (custom `kd-*`, 116K total): `kd-broker-sections`, `kd-contact-form`, `kd-education`, `kd-footer-bar`, `kd-forex-ticker`, `kd-forex-ticker-bottom`, `kd-login-style`, `kd-noindex`, `kd-platforms`, `kd-skin`, `kd-x-icon`. No version headers were checked.
+- alverix ticker (checked 2026-12-24): `kd-forex-ticker` 1.0 fetches `https://ticker.kenmorefx.net/all/?project=kddemo` from the browser every 5 s (live, 29 FX pairs, no metals/crypto, CORS `*`); a server-rendered illustrative snapshot is the fallback. `kd-forex-ticker-bottom` docks it at the bottom. Export for other sites: `/home/claude/outgoing/alverix-forex-ticker-export.zip`.
 - wp-content: plugins 206M, themes 25M, uploads 6.3M.
 - `header-footer-elementor` ships a `.claude/` directory inside the plugin. It is vendor-supplied, not an operator leftover.
 
