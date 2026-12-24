@@ -1590,3 +1590,20 @@ www since this deploy:
   www's key is untested.
 - `/var/log/nginx/dev-error.log`: no line since 14:29 UTC.
 - www's lead log at 14:50 UTC: 126 leads since 2026-12-23 12:00 UTC from the same 13 addresses, 4 to 6 an hour.
+
+### New forex web design page on dev: English built and checked (2026-12-24, 16:01–16:36 UTC; not deployed)
+
+- Built by the worker session (job `~/ops/wordpress/forex-page-dev-2026-12`, third layer on dev). Post 3980: new
+  template `views/template-forex-web-design.blade.php` (both `_wp_page_template` rows), text md5 7efc429b…; the
+  words are the post's content, the drawings are partials in `resources/views/partials/fwd/` put in place of
+  `<div data-fwd-part="…">`, attribute words sit in a hidden block of the content; code `app/fwd.php`, loaded by one
+  entry `'fwd'` in the list in `resources/functions.php` (md5 09e8010d… → fd75d5cc…; that file also belongs to the
+  forms layer). Style and script in `resources/assets/fwd/`. 29 new theme files.
+- This theme prints `<head>` before it runs the page template, so a page's style sheet cannot be registered from
+  the template; it needs an `app/` file.
+- kenmore-translate 1.7.39, read by the worker in the code: a page job overwrites title, SEO title and description
+  of the translation and copies `_wp_page_template` from English; it translates text runs only, never attributes.
+- My check: www untouched; dev changes only as listed plus four revisions of 3980; search-facing tags of the 11
+  versions equal the start; 43 other pages identical; forms equal www. `/var/log/nginx/dev-error.log`: only the old
+  template's known warnings. The page calls `ticker.kenmorefx.net` every 5 seconds (Alex's ticker).
+- Translations (ten, one job at a time) started after 16:36 UTC.
