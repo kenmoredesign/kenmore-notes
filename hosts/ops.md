@@ -654,3 +654,35 @@ the old inode with the old renewal token, which the host's renewal has made inva
   little left for a session): build, proof and audit run with
   `~/ops/tools/agent-sandbox --profile codex --job <job> -- bash -c 'python3 <plan>/out/src/build.py && …'`,
   so a session's build script never runs outside the sandbox.
+
+## Prop firm web design page on dev, and a session for favicons and the home share image (2026-12-24, late)
+
+- **Prop page (post 5481):** design handed over by the design session; Alex's yes in the build session
+  ("Forex web design page build", t4g, job `wordpress/forex-page-dev-2026-12`) at 22:54 UTC: "Yes please build it,
+  on dev site." The orchestrator copied the design package (`design/prop-web-design/`) and the branding package
+  (`ref/brand/`) into that job folder, widened its `BRIEF.md` ("Second page") and `CLAUDE.md`, took fingerprints
+  `before-prop` (23:21 UTC) and page copies (`baseline/seo-before-prop/`). The builder keeps the prop page in its
+  own `prop/` folder (build, backup, CHANGES, apply and revert; `prop/revert-dev.sh` must run before
+  `revert-dev.sh`, because the prop page uses the forex page's `fwd.css`, `fwd.js` and `fox.svg`). English on dev
+  23:23 to 23:29 UTC; orchestrator's check passed
+  (`reports/orchestrator-check-prop-english-2026-12-24.md`); go for the ten translations 23:44 UTC.
+- The builder wrote English two minutes after saying it would wait for the updated rules. Lesson for briefs: when
+  Alex says yes directly in a worker's session, the worker acts on it at once; take the fingerprints before
+  answering anything else.
+- **The site's translation plugin uses the Codex pool** (`kt_provider` codexlb). After a heavy Codex evening the
+  pool can be empty: tell a builder to stop on a usage error, not to retry in a loop.
+- **Favicons and share image:** Alex, 2026-12-24: "spin up another session and ask it to put up all the favicons"
+  and make his attached picture "the image that appears when the page is shared". Job
+  `wordpress/icons-share-image-2026-12/` (rules, brief, tools; brand package and browser copied in, not in git),
+  session `agent-run --profile ssh --job … --name icons-share -- claude --remote-control "Favicons and share
+  image" --model claude-opus-5-6 --permission-mode auto "<start message>"`, terminal t4r, run
+  `20261224-235441-icons-share-2155434`. Stage 0 is read-only; it writes to dev only after the orchestrator's go,
+  once the prop translations have ended.
+- Found while preparing (2026-12-24, saved pages and dev's options): the site icon is a 57-pixel file of 2020
+  (`site_icon` = 2079), no `/favicon.ico`, no manifest; the home page's share image is its featured image 19688
+  (`2026/10/home-agentic-night.png`, transparent, not on the redesigned page) in all 11 languages; the SEO plugin
+  has no default share image, so the two CRM pages print none; the two web design pages print an SVG; the
+  organisation's logo in the structured data is a file of 2021 (`wpseo_titles.company_logo`, attachment 2403).
+- The deploy carries the whole dev web root (rsync with `--delete`, a few cache folders left out), the uploads and
+  WordPress's tables; live keeps `acf_pro_license`, `wp_rocket_last_base_url`, `fs_active_plugins` and the
+  dev-only settings of the last refresh (`kdsites/deploy-dev-to-live.sh`, header and `SYNC_EXCLUDE`).
