@@ -518,5 +518,9 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - Rules added for form work (8 to 12 of that `CLAUDE.md`): forms are sent only on Alex's order and marked TEST; a
   real lead is never lost in silence; nothing that reaches SendPulse, the lead log or tracking changes without his
   yes; no key in files; the lead log is counted, never printed.
+- **Astra checked end to end, 12:43 UTC** (Alex: "make sure that the new ... session has access to Astra"): a request
+  file written by the orchestrator into `<job>/requests/codex/` (prompt "reply ok", effort low) came back `ok` in 8 s
+  from `gpt-6.3-astra`. The test used one run, so the relay was restarted with `CODEX_RELAY_MAX_RUNS=21
+  CODEX_RELAY_USED=1`: 20 remain for the session. Do this test when a session starts, not when Alex asks.
 - To check what a worker really ran, search its transcript's `tool_use` commands; a line "site <file> <md5>" in its
   output came from the local fingerprint files, not from the live site.
