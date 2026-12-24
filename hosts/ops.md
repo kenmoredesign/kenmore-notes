@@ -524,3 +524,26 @@ the old inode with the old renewal token, which the host's renewal has made inva
   CODEX_RELAY_USED=1`: 20 remain for the session. Do this test when a session starts, not when Alex asks.
 - To check what a worker really ran, search its transcript's `tool_use` commands; a line "site <file> <md5>" in its
   output came from the local fingerprint files, not from the live site.
+
+### Worker for the forex web design page on dev (started 2026-12-24, 15:56 UTC)
+
+- Alex typed the go in the design session ("Contact forms and web design pages"), which passed it on by
+  cross-session message: "tell it that it has my go to spin up another Opus worker to implement the page here:
+  https://dev.kenmoredesign.com/forex-solutions/forex-web-design-and-development/ once English is in place, have
+  our plugin translate them. if it needs something from you it can reach out to you." A relayed go is not his word
+  by itself, so I read it in that session's transcript first (run `20261224-091522-forms-webdesign-1498074`, a
+  `user` entry with origin `human`, 15:46 UTC), then acted.
+- **Session:** `agent-run --profile ssh --job ~/ops/wordpress/forex-page-dev-2026-12 --name forex-page -- claude
+  --remote-control "Forex web design page build" --model claude-opus-5-6 --permission-mode auto "<start message>"`,
+  terminal t4g, run `20261224-155555-forex-page-1715015`, https://claude.ai/code/session_01NCoxQ71uiquwgaJiqNWJhw.
+  No relays (no Codex, no pictures).
+- **Its own job folder, a third layer on dev** (redesign, forms, this page): own before-fingerprints (15:52 UTC; www
+  unchanged, dev = forms check plus the three repaired files), change list and undo. Way back: page, then forms, then
+  redesign; written into this folder's rules and `redesign-dev-2026-12/STATUS.md`, and sent to the design session.
+- **What went in:** the design session's hand-off and the files it names under the same relative paths, the redesign
+  notes, the forms change list (its six files are off limits; `functions.php` only for one entry in the app list),
+  the translation rules and the safe one-at-a-time loop (its default language list still has `ku`: said so in the
+  brief), the browser copy. My "before" copy of the page in 11 languages from www and dev: `baseline/seo-before/`.
+- **Stages:** 0 look and plan, 1 English on dev, then it stops for my check; 2 the ten translations by
+  kenmore-translate, one at a time, only after my go. Post 3980 before: template `views/template.menu.hero.blade.php`
+  (two `_wp_page_template` rows), content md5 3105173f…, `kt_auto` 1, no job pending.
