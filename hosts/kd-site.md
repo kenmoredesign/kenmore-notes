@@ -1573,3 +1573,20 @@ www since this deploy:
   two ways to lose a lead (failed log write; release click dying midway).
 - A headless browser gets no Turnstile answer (the session saw code 600010), so automated tests cannot prove a pass;
   only a real test by a person does.
+
+### Lead form protection repaired on dev (2026-12-24, 14:36 UTC; looked at 14:50–15:00 UTC; not deployed)
+
+- The session changed three files again (`app/lead-guard.php` 7545b3c2…, `app/actions.php` 5c566057…,
+  `resources/assets/actions.js` f9bb097e…); dev equals `forms-webdesign-2026-12/build/` (6 files), www still has the
+  old files and no `lead-guard.php`. First build kept in the job's `backup/part1-first-build/`.
+- Turnstile now: an answer of the wrong shape is held; an unreadable answer is asked twice, then held. Still let
+  through on purpose: Cloudflare unreachable (two tries) and a wrong secret key, which sets option
+  `kd_turnstile_key_bad` to the site's host and shows a warning on Held leads.
+- Held leads: tabs `check` (held, failed, sending) and `spam` (refused, honeypot, too_fast, spam), 50 a page;
+  new status `sending` while a lead is released (can be sent again after 2 minutes).
+- Two switches in `lead-guard.php`, both `false` until Alex says yes: `KD_HOLD_REPEAT` (second message from one
+  address within 24 hours is held) and `KD_HELD_EMAIL` (email that held leads wait).
+- dev's Turnstile secret key is proven: the session's one test form with a made-up pass is lead log row 76, held.
+  www's key is untested.
+- `/var/log/nginx/dev-error.log`: no line since 14:29 UTC.
+- www's lead log at 14:50 UTC: 126 leads since 2026-12-23 12:00 UTC from the same 13 addresses, 4 to 6 an hour.
