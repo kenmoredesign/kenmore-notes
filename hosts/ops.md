@@ -574,3 +574,26 @@ the old inode with the old renewal token, which the host's renewal has made inva
   codex sandbox answered through provider `codex-lb`; an interactive terminal (t4h) answered a typed line and was
   closed. `codex exec` without a terminal needs `</dev/null`, or it waits for stdin.
 - Limits: no ssh, no Claude login, no Remote Control; Alex types into the Herdr terminal.
+
+## Plans for 2027: four Codex sessions on one shared folder (2026-12-24)
+
+- Alex: refresh the four plans for founders (two marketing, two business; forex and prop) for 2027 with four
+  Codex sessions on the latest Sol model. Job folder ops `wordpress/plans-2027-2026-12/` (`README.md` there:
+  terminals t4j, t4k, t4m, t4n, run folders, what was copied from where). Started 19:31 UTC with
+  `tools/codex-lb-run --job <folder> --name plan-<x> --model gpt-6.2-sol --effort high --
+  --dangerously-bypass-approvals-and-sandbox "<first message>"`. One job folder for all four: one copy of the
+  tools and the brand, each session writes only in its plan folder. Codex loads `AGENTS.md` from the folder.
+- **What the codex sandbox profile lacks, and how it was supplied without touching `tools/agent-sandbox`:**
+  no PDF tools, no browser, no Perplexity key. (1) Copied into the job folder: Chromium headless shell from
+  `~/.local/share/claude-seo/ms-playwright/`, and into `shared/tools/pylib/` the packages playwright, PIL,
+  weasyprint with its dependencies (from the claude-seo venv, Python 3.14 like the system's) and pymupdf (from
+  the brochure job). `shared/tools/pdf.py` finds both by itself and runs with `/usr/bin/python3`. Tested inside
+  the sandbox: HTML to PDF with Chromium and with WeasyPrint, pages to pictures, merge. (2) Perplexity:
+  `wordpress/home-redesign-relay/pplx-relay.py`, a background task of the Marketing session, serves
+  `<job>/requests/pplx/<session>-<name>.json` through the paced client of the marketing review
+  (`review-2026-12/shared/tools/pplx.py`), limit per session (here 100), count kept in
+  `~/.local/state/pplx-relay/<job>/calls.tsv`; the key never enters the sandbox. In the sandbox:
+  `shared/tools/ask.py <code> "<question>"`. Tested: answered in the sandbox. The internet works in there too.
+- Codex 0.178.0: sub-agents are on by default (`multi_agent`), `view_image` reads PNG. The session's own log is
+  `<run>/codex/sessions/**/rollout-*.jsonl` (model and effort in `turn_context`).
+- At the end: remove each run's key link (`<run>/codex/codex-lb.env`), stop the relay, close the terminals.
