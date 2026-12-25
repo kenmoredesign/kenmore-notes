@@ -795,3 +795,27 @@ the old inode with the old renewal token, which the host's renewal has made inva
   session back in a new sandbox with its conversation (section of 2026-12-20).
 - Alex could not find the pane: `hc get t4x --json` showed `cols` 2 (eight terminals share the tab SEO-1 / 1), so
   it was a sliver; later it showed 143. Check `cols` before telling him to type in a terminal.
+
+## The four plan sessions brought back (2026-12-25, 09:43 to 09:45 UTC)
+
+- Alex, 2026-12-25: "what abotu the plans sessions? I dont see them? YOU can bring them in front, i wil login".
+  They had been closed after their hand-backs. Brought back with their conversations, the way of 2026-12-20, with
+  one script for all four: `wordpress/plans-2027-2026-12/resume/resume-session.sh <session id> "<Remote Control
+  name>" <model>` (no start message, so nothing is spent until Alex writes). Terminals and runs:
+  t52 `plan-fable-fxb` (Fable, `20261225-094333-plan-fable-fxb-2661498`, id 1dd347bf…), t53 `plan-opus-fxm`
+  (`20261225-094422-…-2662477`, id 9b96c699…), t54 `plan-opus-prm` (`20261225-094437-…-2662952`, id abf5b324…),
+  t55 `plan-opus-prb` (`20261225-094449-…-2663347`, id cebb892d…). The saved conversations stay in the old runs
+  (pruned about 2027-01-08). Each attached to the same Remote Control session as before.
+- **Resume dialog:** for a large conversation Claude Code asks "This session is 7h 59m old and 957.1k tokens …
+  1. Resume from summary (instant, recommended) 2. Resume full session as-is". Shown for the Fable session only; I
+  confirmed option 1 (Alex is short of Fable usage; the full conversation is still in the old run). The three Opus
+  sessions resumed in full without the question.
+- **New sandboxes had no sign-in problem** (they bind the host's current file).
+- **Twelve terminals in one tab:** the new panes were 10, 4, 2 and 2 columns wide. `hc label <t> herdr.tab=<new id>`
+  on an adopted terminal did not move its pane within 12 s (`where` stayed "SEO-1 / 1"), so the label was put back.
+  Moving a pane to another tab is not possible from here; closing idle terminals is the way, on Alex's word.
+- Memory after the four: about 2.4 GB available (about 530 MB a session this time). No further session or browser
+  test until some are closed.
+- Seen, not changed: t4x, t4d and t4g (sandboxed) show `keep` true, although `agent-run` switches it off (a kept
+  terminal comes back as a plain shell after a loss). Who switched it on is not established; ask Alex before
+  changing it.
