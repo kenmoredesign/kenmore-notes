@@ -763,3 +763,13 @@ the old inode with the old renewal token, which the host's renewal has made inva
   page with today's page and the Search Console rows (which searches' words fell out, phrases, links, outline).
   Rule that came out of it: a new title or H1 must not drop words the page is in the top ten for today (Forex CRM
   keeps its title and H1; Multi-Level IB keeps "module" and "IB CRM"; Prop Firm CRM keeps "prop trading").
+- **Six product pages finished as HTML, 05:04 UTC.** Astra runs: `astra-crm-pair` (01:59 to 02:12), `astra-room-pair`
+  (04:35 to 04:47), `astra-ib-pair` (04:48 to 04:59), each about 12 minutes for two pages; raw results in the
+  job's `design/astra/takes/`, terminals closed, key links removed. The session merged each pair into its own
+  pages (`reports/decisions.md`), tested at four widths and as Russian and Arabic test pages, and stopped.
+  For Alex: `/srv/incoming/kenmoredesign/review/product-pages-2026-12-25/` and the job's `HANDBACK.md` (eight
+  questions). Record: `~/marketing/plans/product-pages-redesign.md`. The session's terminal t4x stays open for a
+  second round; the demo login stays in the job's `.secrets/` until the job is over.
+- **Lesson for the orchestrator:** before overruling a session on a title or H1, look in
+  `~/marketing/PLAN-PHASE-2.md` for an earlier decision on that page. It had asked to keep the Forex CRM H1 and
+  withdrew that an hour later on finding S4 (Alex, 2026-11-26: H1 and title start with "Forex CRM").
