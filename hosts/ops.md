@@ -845,6 +845,38 @@ the old inode with the old renewal token, which the host's renewal has made inva
   unchanged; dev changed only by this build). The download buttons keep today's pop-ups: `#contacts-modal4` on the
   forex pages, `#contacts-modal3` on the prop pages (same form in both; the only code that treats modal3
   differently is `assets/actions-download.js`, whose enqueue in `app/setup.php` is commented out).
-- Stage 2 (ten translations of each page) waits for Alex. Until then nobody saves the four pages in wp-admin.
+- **Alex's go, 2026-12-25, about 14:25 UTC:** "yes, go, translations, using the plugin. (just use opus sub agent)",
+  the page count out of the plan links on the two web design pages ("just remove the number of pages"), and "I will
+  take care of emails" (the SendPulse switch to the 2027 PDFs is his). Both jobs went to t4g (Opus), brief at the
+  end of `forex-page-dev-2026-12/plan-pages/BRIEF.md`.
+- **Page counts done, 14:37 UTC:** "…, 80 pages" is out of the business plan link's text in posts 3980 and 5481 and
+  their ten translations each (22 posts, edited directly, no translation job; hashes of 3980 and 5481 set by hand;
+  way back `plan-pages/page-counts/pagecount.py revert`, dry run only). Checked by me on the 22 served pages against
+  copies from before: one string differs on each. Both pages are live, so www gets this with the next deploy. A
+  private page (26) and a draft (4047) still say "80 pages"; not public, left.
+- **Stage 2 done, 14:48 to 15:44 UTC:** 40 plugin jobs, one at a time, about a minute each, and one second run
+  (Persian of 9242). Checked by me on the 40 served pages against English: same elements and classes, same heading
+  order, six buttons with the right pop-up, every figure present (French and Russian write "18 000"), links in the
+  page's language, new title and description, `lang` and `dir`. Fingerprint `after-plan-pages-s2` (16:22 UTC): www
+  unchanged in files, posts, meta and terms; dev changed in 13 theme files plus `functions.php`, 66 posts (4 English
+  and 40 translated plan pages, 22 web design pages), their template, Yoast title and description rows, six
+  `_kt_source_hash` rows and two revisions' `footnotes` rows. Pictures of a sample in the review folder,
+  `dev-translations/`.
+- **What a kenmore-translate job writes** (read in `kenmore-translate.php` on dev, lines 528 to 539 and 747 to 751):
+  translated title, text, excerpt, and the Yoast title and description when the English post has them. The builder
+  reports that the page template row came over with the job too (not checked by me in the code).
+- **Deploy and `_kt_source_hash`:** `kdsites/deploy-dev-to-live.sh` step 4 imports dev's tables into live and
+  rewrites `dev.kenmoredesign.com` to `www`. A page whose text holds a full dev address then has another hash on
+  www than the one stored on dev, and its next normal save queues ten translations. The four English plan pages
+  each hold one such address (the old cover picture's tag kept in the text). Open with Alex: take that tag out
+  (share picture into Yoast's own field) or work the four hashes out again after the deploy.
+- **Options on dev:** `wp_rocket_settings` and `wpseo` changed between 12:32 and 16:22 UTC; neither the builder nor
+  I wrote them. dev's page cache folder `wp-content/cache/wp-rocket/` was emptied at 14:18:40 UTC (folder time),
+  which fits a cache clear in wp-admin; who did it is not established.
+- **A worker's input box:** after a turn Claude Code shows a suggested next message in the input box; `hc read`
+  cannot tell it from typed text (t4g showed "wait for the translations, and change it to "the plan""). It is gone
+  when the next turn starts. When a box is not empty, do not `hc send`: a cross-session message (SendMessage to the
+  session's Remote Control name) starts the turn and leaves the box alone. `notify_when_idle` is refused for
+  Remote Control sessions; a background `hc wait` does that job.
 - Review folder: `/srv/incoming/kenmoredesign/review/plan-download-pages-2026-12-25/` (`out/` built HTML, `pictures/`,
-  `words/`, `dev/` my pictures of the served pages at 1440 and 390).
+  `words/`, `dev/` my pictures of the served pages at 1440 and 390, `page-count/`, `dev-translations/`).
