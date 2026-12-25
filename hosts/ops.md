@@ -838,3 +838,13 @@ the old inode with the old renewal token, which the host's renewal has made inva
   (`FX BP`, `PF BP`, `FX MP`, `PF MP`); SendPulse sends the file. New PDFs need the SendPulse emails changed (Alex).
 - A lesson: I wrote "10:10 UTC" and "10:15 UTC" into two files without looking at the clock; it was 11:44. Corrected.
   Read `date -u` before writing a time.
+- **Stage 1 done, 12:28 UTC:** the four English pages are on dev (posts 3531, 3391, 9242, 9243), built by t4g in
+  `forex-page-dev-2026-12/plan-pages/` (template `template-plan-download.blade.php`, `app/kpl.php`, `assets/kpl/`,
+  one entry `'kpl'` in `resources/functions.php`; undo rehearsed). Fingerprints `before-plan-pages` (12:01 UTC: dev
+  and www the same, so Alex's deploy of 25 December carried everything) and `after-plan-pages-en` (12:32 UTC: www
+  unchanged; dev changed only by this build). The download buttons keep today's pop-ups: `#contacts-modal4` on the
+  forex pages, `#contacts-modal3` on the prop pages (same form in both; the only code that treats modal3
+  differently is `assets/actions-download.js`, whose enqueue in `app/setup.php` is commented out).
+- Stage 2 (ten translations of each page) waits for Alex. Until then nobody saves the four pages in wp-admin.
+- Review folder: `/srv/incoming/kenmoredesign/review/plan-download-pages-2026-12-25/` (`out/` built HTML, `pictures/`,
+  `words/`, `dev/` my pictures of the served pages at 1440 and 390).
