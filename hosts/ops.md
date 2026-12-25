@@ -717,3 +717,26 @@ the old inode with the old renewal token, which the host's renewal has made inva
   `CLAUDE.md`, brief `fable/fx-business/BRIEF.md`; Perplexity relay restarted for code `fab` (background task of
   the Marketing session). Decided by Alex: no section on building your own trading platform; MetaQuotes
   (MT4, MT5) and cTrader may be named.
+
+## Night work while Alex is away (2026-12-25, from 01:35 UTC): three plans on Opus, six product pages
+
+- **Alex's two tasks**, typed before he stepped away: (1) redesign six product pages (Prop Firm CRM, Prop Firm
+  Dashboard, Affiliate System, Forex CRM, Trader's Room, Multi-Level IB) as tested HTML, Astra and Opus versions,
+  the session decides, search first; (2) "Fable did a fantastic job on the business plan, but I wont have enough
+  usage to do all 4. Lets hand off the other 3 plans to Opus sessions", and the plans kept as Markdown "where we
+  will know where to find it".
+- **Plans:** job folder `wordpress/plans-2027-2026-12/`. Fable's forex business plan done 01:46 UTC
+  (`fable/fx-business/`, 50 pages); it wrote `fable/STYLE.md` and `fable/BUILD.md` for the others. Opus sessions
+  (`claude-opus-5-6`, default profile, Remote Control): t4t "FX marketing plan (Opus)" run
+  `20261225-013756-plan-opus-fxm-2259290`, t4v "Prop marketing plan (Opus)" `20261225-013800-plan-opus-prm-2259538`,
+  t4w "Prop business plan (Opus)" `20261225-013803-plan-opus-prb-2259801`; briefs `fable/<plan>/BRIEF.md`; codes
+  ofm, opm, opb; board `fable/board/`. **The plans as Markdown: `content/` in that folder** (`content/README.md`
+  lists the four files and the website pages they are meant for).
+- **Product pages:** job `wordpress/product-pages-redesign-2026-12/`, session t4x "Product pages redesign" (Opus 5.6,
+  default profile, run `20261225-014348-product-pages-2270648`). Astra through `codex-relay.py` (14 runs, run name
+  `codex-take-product-pages`). Search data for the six pages in `ref/seo/` (pulled with the plugin's `gsc_query.py`:
+  `claude-seo run gsc_query.py query --domain kenmoredesign.com --days 90 --dimensions query,page --limit 25000 --json`).
+  The demo system's login Alex gave for this job is in the job's `.secrets/demo-admin.env` (mode 600, ignored by
+  git, written with the Write tool, never on a command line); remove the file when the job is over.
+- Background tasks of the Marketing session for these: Perplexity relay (codes fab, ofm, opm, opb), Codex relay for
+  the product pages. Older ones still running: the Codex and picture relays of the brochure and forms jobs.
