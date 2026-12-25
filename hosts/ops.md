@@ -773,3 +773,25 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - **Lesson for the orchestrator:** before overruling a session on a title or H1, look in
   `~/marketing/PLAN-PHASE-2.md` for an earlier decision on that page. It had asked to keep the Forex CRM H1 and
   withdrew that an hour later on finding S4 (Alex, 2026-11-26: H1 and title start with "Forex CRM").
+
+## A sandboxed session refused sign-in while idle (2026-12-25, 09:17 to 09:28 UTC)
+
+- Herdr reported t4x (product pages, Opus 5.6, default profile) as "blocked (auth)": "Login expired · Please run
+  /login", at 09:17 and again at 09:23 UTC (transcript: an automatic "Something went wrong while you were working.
+  Please continue" entry each time, answered with `authentication_failed`). The session had been idle since 05:06.
+  At 09:26:40 its copy of the sign-in file was rewritten (by the session itself or by Alex; not established), and a
+  one-line test sent with `hc send` at 09:28 was answered. No restart was needed.
+- **The sign-in is not shared between sandboxes in practice.** `tools/agent-sandbox` binds the single file
+  `~/.claude/.credentials.json` read-write, and its header says "so logins stay shared". Checked by inode and date
+  only (never the content): `stat -c '%i %y' /proc/<pid of claude>/root/home/claude/.claude/.credentials.json`
+  against the host's file. Host: inode 130510. The six sandboxed sessions each saw a different inode (130335,
+  130357, 130070, 130218, 130443, 130221), each rewritten today at its own time; the three unsandboxed sessions saw
+  the host's. My reading: a session outside a sandbox replaces the file by rename, the bind keeps the old inode, and
+  from then on each sandbox renews its own copy. That fits one session being refused while the others "all look
+  logged in" (Alex). Why t4x's renewal was refused at 09:17 is not established. A change to `agent-sandbox` needs
+  Alex's yes.
+- **First step on a "blocked (auth)" notice:** read the end of the session's transcript, then send a one-line test
+  with `hc send` before asking Alex to type `/login`. If it stays refused and Alex cannot reach the pane, bring the
+  session back in a new sandbox with its conversation (section of 2026-12-20).
+- Alex could not find the pane: `hc get t4x --json` showed `cols` 2 (eight terminals share the tab SEO-1 / 1), so
+  it was a sliver; later it showed 143. Check `cols` before telling him to type in a terminal.
