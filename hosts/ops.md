@@ -740,3 +740,26 @@ the old inode with the old renewal token, which the host's renewal has made inva
   git, written with the Write tool, never on a command line); remove the file when the job is over.
 - Background tasks of the Marketing session for these: Perplexity relay (codes fab, ofm, opm, opb), Codex relay for
   the product pages. Older ones still running: the Codex and picture relays of the brochure and forms jobs.
+- **Memory ran out (01:50 UTC).** 7.7 GB of RAM, swap full, about 1.4 GB available with seven sandboxed sessions
+  open and browser tests running: Claude Code killed every background shell of the Marketing session (the Codex and
+  picture relays of the brochure and forms jobs, the Codex relay of the product pages, the Perplexity relay) and
+  told it not to restart them unless asked. They stay stopped until Alex says otherwise. One sandboxed Claude
+  session costs about 450 MB (about 136 MB of it the `server-pdf` MCP every session loads). Closing finished
+  terminals (t4r, t4s, later t4t, t4v, t4w) brought available memory back to about 4.3 GB.
+- **Astra without the relay:** the product pages session prepares `codex-take/` (TASK.md, COPY.md, copies of what
+  Astra needs) and messages "Astra: <name> ready"; the Marketing session starts one run in its own terminal,
+  `codex-lb-run --job …/codex-take --name astra-<pair> --model gpt-6.3-astra --effort high --
+  --dangerously-bypass-approvals-and-sandbox "Read TASK.md in this folder and do what it says."`, waits with
+  `hc wait`, then closes the terminal and removes the run's key link. Runs: `astra-crm-pair` 01:59 to 02:12 UTC
+  (13 minutes, two pages); `astra-room-pair` from 04:35. Results are kept in `design/astra/`.
+- **The four plans, readable edition, finished 02:10 UTC:** forex business (Fable, 50 pages), FX marketing (Opus,
+  48), prop marketing (Opus, 41), prop business (Opus, 43). PDFs in
+  `/srv/incoming/kenmoredesign/review/plans-2027/readable-edition/`; Markdown in the job's `content/`; record in
+  `~/marketing/plans/plans-2027.md`. The FX marketing session once ran its build from the wrong folder and
+  rebuilt the Sol edition's PDF; restored from git (md5 equal to the copy in the review folder's `final/`).
+- **Usage limit of the Marketing session reached 02:12 UTC**, reset by 04:34 UTC. The product pages session had
+  stopped at the same time with its state in `STATUS.md`; both went on from the files.
+- **Search check of the six pages** (`reports/orchestrator/` in the job): script `seo_check.py` compares each new
+  page with today's page and the Search Console rows (which searches' words fell out, phrases, links, outline).
+  Rule that came out of it: a new title or H1 must not drop words the page is in the top ten for today (Forex CRM
+  keeps its title and H1; Multi-Level IB keeps "module" and "IB CRM"; Prop Firm CRM keeps "prop trading").
