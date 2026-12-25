@@ -686,3 +686,34 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - The deploy carries the whole dev web root (rsync with `--delete`, a few cache folders left out), the uploads and
   WordPress's tables; live keeps `acf_pro_license`, `wp_rocket_last_base_url`, `fs_active_plugins` and the
   dev-only settings of the last refresh (`kdsites/deploy-dev-to-live.sh`, header and `SYNC_EXCLUDE`).
+
+## Night of 2026-12-24/25: prop page finished on dev, favicons and share image on dev, Fable trial for a plan
+
+- **Prop firm web design page:** ten translations by the site's plugin 23:45 to 00:00 UTC, each complete at the
+  first try (the Codex pool had room after all). Orchestrator's final check passed
+  (`forex-page-dev-2026-12/reports/orchestrator-check-prop-final-2026-12-25.md`). Open for Alex: clear dev's cache,
+  iPhone look, native reading; Chinese headings break inside words (design session). Build session t4g
+  ("Forex web design page build") stays open until Alex says otherwise.
+- **Favicons and home share image:** session t4r ("Favicons and share image", Opus 5.6, job
+  `icons-share-image-2026-12`). On dev since 00:06 to 00:19 UTC: `app/site-icons.php` (filters
+  `site_icon_meta_tags` and `get_site_icon_url`), `resources/assets/kdi/` (the brand package's icons, a manifest),
+  one entry `'site-icons'` in `resources/functions.php` (md5 now `9f313984…`), attachment 20626
+  (`uploads/2026/12/kenmore-design-share.jpg`, Alex's picture with the logo, candidate B, his choice) as featured
+  image of the eleven home pages. `/favicon.ico` and `/apple-touch-icon.png` in dev's web root were put there by
+  Alex (`sudo install -o www-data -g www-data -m 664 …`): `claude` cannot write the web root's top level
+  (`www-data:www-data 2755`). Check passed (`icons-share-image-2026-12/reports/orchestrator-check-2026-12-25.md`).
+- Two things learned there: the SEO plugin does not refresh its stored share tags when only `_thumbnail_id`
+  changes without a save; adding and deleting `_yoast_wpseo_opengraph-image-id` makes it rebuild that page. And
+  dev's image optimiser shrinks uploads to 1000 px: import with `--skip-plugins=robin-image-optimizer`.
+- Every page of dev carries a WordPress nonce in a script line (`wp.apiFetch.createNonceMiddleware`) that changes
+  by itself twice a day: mask it when comparing saved pages across midnight or noon UTC.
+- **On dev now, not deployed, in this order of dependence:** the redesign (home, menus, footer), the forms
+  protection, the forex web design page, the prop firm web design page (uses forex files: undo it first), the
+  icons and share image. All add one entry each to the shared `resources/functions.php`.
+- **Fable trial for the plans:** Alex, 2026-12-25: the Sol-written 2027 plans "read like machine text"; a Fable
+  session redoes the forex brokerage business plan first. Session t4s ("Forex business plan (Fable)",
+  `claude-fable-5-2`, default sandbox profile, job folder `plans-2027-2026-12`, writes only in
+  `fable/fx-business/`), run `20261225-001553-plan-fable-fxb-2177414`; rules for Claude sessions in that folder's
+  `CLAUDE.md`, brief `fable/fx-business/BRIEF.md`; Perplexity relay restarted for code `fab` (background task of
+  the Marketing session). Decided by Alex: no section on building your own trading platform; MetaQuotes
+  (MT4, MT5) and cTrader may be named.
