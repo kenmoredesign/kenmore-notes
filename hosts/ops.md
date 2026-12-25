@@ -880,3 +880,36 @@ the old inode with the old renewal token, which the host's renewal has made inva
   Remote Control sessions; a background `hc wait` does that job.
 - Review folder: `/srv/incoming/kenmoredesign/review/plan-download-pages-2026-12-25/` (`out/` built HTML, `pictures/`,
   `words/`, `dev/` my pictures of the served pages at 1440 and 390, `page-count/`, `dev-translations/`).
+- **Evening of 2026-12-25: three last changes before the deploy, and the fox rule.** Alex, about 17:20 UTC: yes to
+  the 2027 covers as share pictures, "the plan" in the pop-up, translations fine, long titles stay; and the mascot
+  rule: the fox with the smirk (fox kit) is the normal mascot, the pixelated block fox only stands for a bot, an
+  automated or an AI function. About 17:45 UTC, on the plain smirk head: "the same one that is in the footer... make
+  him read plan. Maybe exclaim: "I should have read this earlier!"". Built on dev by the Opus builder (t4g), jobs C
+  to F of `forex-page-dev-2026-12/plan-pages/BRIEF.md`, done 18:37 UTC:
+  - Share pictures: media items 20709 to 20712 (`uploads/2026/12/kenmore-*-plan-2027-share.jpg`, 1200 x 630; made
+    by me from the covers, source in `plan-pages/incoming/share/source/`), `_yoast_wpseo_opengraph-image` and
+    `-image-id` on the 44 plan posts, the old cover's `<img>` tag out of the 44 texts, `_kt_source_hash` of 3531,
+    3391, 9242, 9243 set again. The four English texts now hold no kenmoredesign.com address at all, so the marks
+    fit on www after the deploy's address change. The method is the favicon job's Part C, which came through the
+    noon deploy correctly (www's `/forex-solutions/forex-crm/` prints its share picture with www's address).
+  - Pop-up: the two title strings of `#contacts-modal3` and `#contacts-modal4` in the shared
+    `partials/footer.blade.php` (dev md5 `e5c6b4ee…`; differs from www's in exactly these two lines). New theme
+    sentences in `kt_theme_strings` / `kt_string_i18n`: the pop-up's sentence and the fox's line, each translated by
+    the plugin's worker with the list set to the new sentence only (jobs `kt_translate_strings` 377677 to 377686
+    for the pop-up). zh 方案, ko 플랜, ja プラン can also mean a package or price plan; left.
+  - Fox: `assets/kpl/fox.svg` (md5 `79409c84…`, 200 x 278) drawn with the kit's rig, which runs from the command
+    line: `node -e "const K=new Function(fs.readFileSync('kenmore-fox.js','utf8')+';return KenmoreFox;')(); K.svg({...K.defaults, pitch:0.6, …},{id,size})"`.
+    `app/kpl.php` prints `<div class="kpl-foxsay"><p class="kpl-bubble">…</p><img class="kpl-fox" …></div>`; the
+    line is theme text, the posts did not change. The other foxes on the site (`fwd/fox.svg` chat avatar,
+    `kdm/site/kd-fox-corner.svg` footer) are the smirk fox already.
+  - My check, 18:36 to 18:44 UTC: 44 pages past the cache against the 16:20 copies, 0 findings (scripts in the
+    session scratch `s3/`); marks, fields, jobs read from the database; `build/` equals dev; fingerprint
+    `after-plan-pages-s3` (18:42 UTC): www unchanged; dev against www is 13 new theme files, `functions.php`, the
+    footer template, 66 pages, four media items, the two `kt_` options and the usual dev/www option differences
+    (`wpseo` differs only in `home_url` and Yoast's own `last_known_no_unindexed`).
+  - Seen in dev's nginx error log at 18:02 UTC: an outside address asked dev for `/.docker/config.json`,
+    `/.aws/credentials`, `/.ssh/id_rsa`; all refused by rule. Ordinary scanning; nothing of ours.
+  - Lessons: an Opus subagent (Agent tool, model opus) drew the fox in five minutes from a tight brief while the
+    builder worked; a class name in a markup contract must be checked against the style sheet first (`kpl-say`
+    was taken; and a lone class loses against `.kpl-end p`). I guessed a time stamp again (18:10 for 18:07) and
+    corrected it: `date -u` first.
