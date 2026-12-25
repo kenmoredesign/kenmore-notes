@@ -819,3 +819,22 @@ the old inode with the old renewal token, which the host's renewal has made inva
 - Seen, not changed: t4x, t4d and t4g (sandboxed) show `keep` true, although `agent-run` switches it off (a kept
   terminal comes back as a plain shell after a loss). Who switched it on is not established; ask Alex before
   changing it.
+
+## Download pages of the four 2027 plans (2026-12-25, from 11:30 UTC)
+
+- Alex read the four plans ("they look great") and asked for new content for the four download pages, search first,
+  then the pages on dev (his words: `~/marketing/plans/plan-download-pages.md`). Job: `wordpress/plans-2027-2026-12/web/`
+  (`BRIEF.md` with the search targets, `seo/gsc-queries.md`, `<plan>/page.md`, `BRIEF-2-BUILD.md`).
+- Step 1 (11:44 to 11:50 UTC): each plan session wrote its page's words (about 1,500 each); search changes sent by
+  `hc send` and built in. Checks by the orchestrator: numbers against the plan's Markdown by script, names, phrases.
+- Step 2 (from 11:52 UTC): t52 (forex business plan session, on Opus since Alex switched it) builds all four pages as
+  HTML from the four `page.md` files with one script. Style references copied to `web/ref/style/` (not in git).
+- The plan sessions have no ssh, so the pages go on dev through a session that has it (the forex page builder, t4g,
+  is the candidate), from `web/HANDOFF.md`. English first, translations only on Alex's word.
+- **How the download works on dev** (read 2026-12-25): pages 3531 (forex business), 3391 (prop business), 9242 (forex
+  marketing), 9243 (prop marketing), template `template-menu`, content in `post_content` as blocks, titles in Yoast
+  fields. The button opens `#contacts-modal4` (`views/partials/footer.blade.php`), form context `pdf_download`;
+  `app/actions.php` lines 348 to 371 map the slug in the sender page's address to the SendPulse contact value "PDF"
+  (`FX BP`, `PF BP`, `FX MP`, `PF MP`); SendPulse sends the file. New PDFs need the SendPulse emails changed (Alex).
+- A lesson: I wrote "10:10 UTC" and "10:15 UTC" into two files without looking at the clock; it was 11:44. Corrected.
+  Read `date -u` before writing a time.
