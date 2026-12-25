@@ -1628,3 +1628,20 @@ www since this deploy:
   warnings. Open with Alex: a Japanese sentence, three style points, fact check, iPhone and Safari, dev's cache.
 - WP Rocket on dev served the minified `fwd.css` from before a change until the cache is cleared (seen by the
   worker); the deploy needs the same clearing.
+
+- **2026-12-25, about 01:00 UTC: deploy dev to www by Alex** (redesign of home page, menus, footer, contact and demo
+  pages; forms protection with Turnstile and the "Held leads" page; forex and prop firm web design pages in 11
+  languages; new favicons through `app/site-icons.php` and `resources/assets/kdi/`, with `favicon.ico` and
+  `apple-touch-icon.png` in the web root; five share images; agent guide 1.5). The first `--run` stopped at the guard:
+  www had 7 posts and 2 term links fewer than the record, because WordPress had emptied its trash after 30 days (pages
+  19999 and 20000 of 2026-11-12, with revisions; the same on dev). **A trashed post on www trips the guard 30 days
+  later**: check the trash before a deploy, or expect `--refresh-record`. Alex ran `--refresh-record`, then `--run`.
+  Afterwards he emptied the Chatwoot script from Tools > Head & Footer Code > site-wide FOOTER box on www (the deploy
+  keeps www's own three boxes of that plugin; it is under Tools, not Settings). The option `kd_calendly_webhook_log`,
+  which existed only on www, went with the deploy. Check of www: ops `wordpress/deploy-2026-12-25/README.md`.
+- The deploy's record of www (`/var/backups/kenmore-ops/kdsites/refresh-record-*`) is not readable for `claude`; the
+  guard's own counts can be reproduced read-only with its SQL (`guard_sql` in `kdsites/deploy-dev-to-live.sh`) through
+  `wp site db query`.
+- dev's web root itself (`www-data:www-data 2755`) is not writable for `claude`: a new file at its top level needs
+  Alex (`sudo install -o www-data -g www-data -m 664 <file> /var/www/html/kdsites/dev/`). Existing files there that
+  `claude` owns or that are group-writable (`llms.txt`) can be overwritten.
