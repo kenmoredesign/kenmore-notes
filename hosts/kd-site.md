@@ -1639,6 +1639,17 @@ www since this deploy:
   Afterwards he emptied the Chatwoot script from Tools > Head & Footer Code > site-wide FOOTER box on www (the deploy
   keeps www's own three boxes of that plugin; it is under Tools, not Settings). The option `kd_calendly_webhook_log`,
   which existed only on www, went with the deploy. Check of www: ops `wordpress/deploy-2026-12-25/README.md`.
+- **2026-12-25, evening: second deploy dev to www by Alex** (the four plan download pages in 11 languages, template
+  `template-plan-download.blade.php` with `app/kpl.php` and `resources/assets/kpl/`; the page count out of the plan
+  links on the two web design pages; four share pictures as media items 20709 to 20712; the pop-up sentence "…email
+  you the plan." in the shared footer). Alex said so on 2026-12-26 ("business plans done and deployed"); www's
+  folder `kdsites/site` carries the date 2026-12-25 20:20 UTC; the deploy's log was not read. Check on 2026-12-26,
+  13:09 to 13:15 UTC, read-only: six pages from www (200, the fox's line, own share picture under www's address, new
+  pop-up sentence, `index, follow`), `blog_public` 1, and the fingerprint `after-deploy-plans` in ops
+  `wordpress/forex-page-dev-2026-12/baseline/`: www and dev equal in 17,633 theme and plugin files, posts, post data
+  and terms; options differ in the usual settings only (licence, `active_plugins`, `auhfc_settings_sitewide`,
+  `blog_public`, `cron`, `dupli_opt_expire_*`, `fs_accounts`, `fs_active_plugins`, `rewrite_rules`,
+  `wp_rocket_last_base_url`, `wp_rocket_settings`, `wpseo`). Not checked: the SendPulse emails that deliver the PDFs.
 - The deploy's record of www (`/var/backups/kenmore-ops/kdsites/refresh-record-*`) is not readable for `claude`; the
   guard's own counts can be reproduced read-only with its SQL (`guard_sql` in `kdsites/deploy-dev-to-live.sh`) through
   `wp site db query`.

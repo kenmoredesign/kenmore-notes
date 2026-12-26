@@ -913,3 +913,40 @@ the old inode with the old renewal token, which the host's renewal has made inva
     builder worked; a class name in a markup contract must be checked against the style sheet first (`kpl-say`
     was taken; and a lone class loses against `.kpl-end p`). I guessed a time stamp again (18:10 for 18:07) and
     corrected it: `date -u` first.
+
+## Clearing the board (2026-12-26, 13:05 to 13:20 UTC): plans live, brochure closed, product pages on hold
+
+- **Alex, about 13:00 UTC:** "business plans done and deployed. you can close the related opus/fable / codex
+  sessions." / "the crm / TR / expansions pages are on hold, we will work on them later to not mess with google
+  rankings, have them take notes, remmeber everything in GIT notes, we will resume is in some weeks and you can close
+  them as well." / "Brochure redesign done and deployed. Take notes we may need them if we work on it in the future."
+  / "keep the Marketer Automations session, Iwill need it now."
+- **Closed** (`hc kill`, then `hc rm`): t52 to t55 (the four plan writers) and t4g ("Forex web design page build",
+  the builder of the plan pages) at 13:09 UTC; t4x ("Product pages redesign") at 13:13 after its notes; t4c
+  ("Brochure redesign") at 13:16. Available memory went from about 3.0 GB to 5.4 GB. No Codex terminal was open;
+  the two `codex app-server` processes are Codex's own daemon (since 2026-12-17), not a session.
+- **Left open:** t3d ("Facts, GMP, Partner Outreach"), t3m (nick-advisor), t4d ("Contact forms and web design
+  pages"): Alex did not name them. t3v is in the tab "ops" and not this session's. **"Marketer Automations
+  (email,hermes,whatsapp)"** is a Remote Control session that `ListAgents` shows and `hc ls` does not: it is not a
+  terminal of this Herdr, so nothing here can close it. To map a terminal to its session name: `hc get <t> --json`,
+  fields `title` and the `--remote-control` argument.
+- **Plan pages are live:** deploy by Alex on the evening of 2026-12-25; check and fingerprint in `kd-site.md` (entry
+  of that date) and `~/marketing/plans/plan-download-pages.md`.
+- **Product pages on hold:** the way back is `wordpress/product-pages-redesign-2026-12/RESUME.md` (written by the
+  session on request, plus a section by the orchestrator: start line, where the copies came from). Nothing of the
+  job is on dev or www. The six pages as www served them on 2026-12-25 went into git (`git add -f`,
+  `ref/current/*.html`); the raw Search Console file stays out (4 MB, to be pulled again). The demo login stays in
+  the job's `.secrets/` for the resume. Do not touch these six pages on dev or www until Alex resumes the job; the
+  reason is their Google rankings. Roadmap item 11 (Forex CRM page after the core update) is the same question.
+- **Brochure closed:** the job folder's `README.md` is the way back in (how to change it, the start line for a new
+  session); final line added to its `STATUS.md`. Where the brochure is in use was not said; no brochure file is
+  under www's uploads. Open: tracking tags on its links, `FACTS.md` following its wording.
+- **Asking a Remote Control session for hand-over notes worked in four minutes:** one cross-session message that
+  names the file, lists what must be in it, and says the session is closed afterwards. `hc wait` returned early
+  once while the session was still working; check `hc get` and the file before acting. The session's input box
+  showed a suggested message ("send me the six files here"): `SendMessage`, not `hc send`.
+- **Roadmap file:** `~/marketing/roadmap.json` keeps one task per line by hand. Writing it back with `json.dump`
+  rewrites the whole file; change the lines, or rebuild only the `todo` lists and keep unchanged lines byte for byte.
+- The relays stay stopped. The uncommitted files of `forms-webdesign-2026-12/` belong to its open session and were
+  left alone.
+
