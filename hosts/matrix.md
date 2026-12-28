@@ -232,3 +232,15 @@ All `support-hub-*`, all up 9 days.
 - On start the relay's routine reconcile auto-paired an open WhatsApp group portal (conv 166); normal behaviour at any restart.
 - **Rollback:** `docker tag support-hub-relay:pre-sendwatch-20261104 support-hub-relay:latest`, same for `support-hub-openai-gw`, then `docker compose up -d --no-deps openai-gw relay` as root; `git revert 1a4c9d9 de1dae4` in `/opt/support-hub`; optionally the REVOKE above.
 - **Open:** Alex's live check with a coworker on 2026-11-05. The failed-send notice and the cool-off have not fired on real traffic yet.
+
+## WhatsApp bridge and the idle phone (checked 2026-12-28, read-only)
+- Alex reported the bridge as disconnected on 2026-12-28. The bridge log shows **no logout or disconnect that day**: 58 messages bridged, phone last seen 19:52 UTC. No re-pairing needed. The only fault found was the translation outage below.
+- The idle phone is still a real risk. 2026-09-25 to 28: "phone has been offline for >10 days", then `BAD_CREDENTIALS` (logged out) on 09-29; the current pairing dates from 2026-10-02. 2026-12-02/03: "Your phone hasn't been seen in over 12 days", without a logout.
+- Fix: a daily opener on jenny, see [jenny.md](jenny.md).
+- Where to look: `phone_last_seen` in `user_login.metadata` (database `mautrix_whatsapp`), and `bridges/whatsapp/data/logs/bridge.log`. Both need a root window.
+
+## Translation outage 2026-12-28 (open at 23:26 UTC)
+- Last good gateway call 17:07 UTC, first failure 19:07; the relay marked OpenAI down at 19:52. Cause: `gpt-5.6-terra` and `gpt-5.6-sol` retired, see [jenny.md](jenny.md). By design the relay falls back to DeepSeek; `/topmodel` and `/image` have no fallback.
+- Changed from ops about 23:23 UTC: `openai-gw/models.yml` to `gpt-6.1-terra` (`/translate`, `/image`) and `gpt-6.1-sol` (`/topmodel`). Hot-reloaded, no restart. **Not committed** in the Support Hub repo. Backup: `~claude/models.yml.bak-20261228` on matrix.
+- Still failing: 403 `model_not_allowed`, because the LB key `MATRIX` does not allow the new models.
+- After the key is fixed: test `/translate` and `/topmodel`, set `OPENAI_MODEL` in `.env` to the same model, update the RUNBOOK, commit.
